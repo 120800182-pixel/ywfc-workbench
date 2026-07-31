@@ -1,0 +1,19 @@
+{
+  "name": "ywfc-workbench-api",
+  "version": "1.0.0",
+  "description": "义乌房产创作工作台 - 轻量后端 API",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "node-fetch": "^2.7.0"
+  }
+}

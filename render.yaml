@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ywfc-workbench
+    runtime: node
+    buildCommand: cd api && npm install
+    startCommand: cd api && node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+    plan: free

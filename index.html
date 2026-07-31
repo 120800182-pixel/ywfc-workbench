@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>义乌房产创作工作台</title>
+<style>
+/* ========== 全局变量与重置 ========== */
+:root{
+  --bg:#0b1220;
+  --bg-2:#0f172a;
+  --panel:#111c30;
+  --panel-2:#16223a;
+  --panel-3:#1b2a47;
+  --border:#243352;
+  --border-2:#2d3f63;
+  --text:#e8eef7;
+  --text-2:#a7b4cc;
+  --text-3:#6b7a99;
+  --primary:#3b82f6;
+  --primary-2:#2563eb;
+  --primary-soft:rgba(59,130,246,.15);
+  --accent:#06b6d4;
+  --success:#10b981;
+  --warn:#f59e0b;
+  --danger:#ef4444;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 8px 28px rgba(0,0,0,.35);
+  --nav-w:280px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
+  line-height:1.5;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:15px}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:#2d3f63;border-radius:3px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ========== 顶部栏 ========== */
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:56px;z-index:50;
+  display:flex;align-items:center;gap:12px;padding:0 14px;
+  background:linear-gradient(180deg,#0f172a,#0b1220);
+  border-bottom:1px solid var(--border);
+}
+.topbar .menu-btn{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--panel-2);border:1px solid var(--border);
+}
+.topbar .menu-btn span{display:block;width:18px;height:2px;background:var(--text);position:relative;border-radius:2px}
+.topbar .menu-btn span:before,.topbar .menu-btn span:after{
+  content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text);border-radius:2px;
+}
+.topbar .menu-btn span:before{top:-6px}
+.topbar .menu-btn span:after{top:6px}
+.topbar .title{font-size:17px;font-weight:600;flex:1;text-align:center}
+.topbar .title small{display:block;font-size:11px;color:var(--text-3);font-weight:400;margin-top:1px}
+.topbar .act-btn{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  background:var(--panel-2);border:1px solid var(--border);color:var(--text-2);
+}
+
+/* ========== 侧边导航 ========== */
+.scrim{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);
+  opacity:0;visibility:hidden;transition:.25s;z-index:60;
+}
+.scrim.show{opacity:1;visibility:visible}
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:var(--nav-w);z-index:70;
+  background:var(--bg-2);border-right:1px solid var(--border);
+  transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;
+}
+.sidebar.show{transform:translateX(0)}
+.sidebar-header{
+  padding:18px 16px 14px;border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,#16223a,#0f172a);
+}
+.sidebar-header .logo{display:flex;align-items:center;gap:10px}
+.sidebar-header .logo-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.sidebar-header .logo-text{font-size:15px;font-weight:600;line-height:1.2}
+.sidebar-header .logo-text small{display:block;font-size:11px;color:var(--text-3);font-weight:400}
+.sidebar-header .stats{margin-top:12px;display:flex;gap:8px}
+.sidebar-header .stat-pill{
+  flex:1;background:var(--panel);border:1px solid var(--border);
+  border-radius:8px;padding:6px 8px;text-align:center;
+}
+.sidebar-header .stat-pill .num{font-size:15px;font-weight:700;color:var(--primary)}
+.sidebar-header .stat-pill .lbl{font-size:10px;color:var(--text-3)}
+
+.nav-scroll{flex:1;overflow-y:auto;padding:10px 8px 20px}
+.nav-section-title{
+  font-size:11px;color:var(--text-3);padding:14px 12px 6px;
+  letter-spacing:1px;font-weight:600;
+}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:11px 12px;
+  border-radius:10px;margin:2px 0;cursor:pointer;
+  color:var(--text-2);transition:.15s;border:1px solid transparent;
+}
+.nav-item:hover{background:var(--panel);color:var(--text)}
+.nav-item.active{
+  background:var(--primary-soft);color:var(--primary);
+  border-color:rgba(59,130,246,.3);font-weight:600;
+}
+.nav-item .ico{
+  width:30px;height:30px;border-radius:8px;
+  background:var(--panel-2);display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.nav-item.active .ico{background:var(--primary);color:#fff}
+.nav-item .label{flex:1;font-size:14px}
+.nav-item .count{
+  font-size:11px;background:var(--panel-2);color:var(--text-3);
+  padding:2px 7px;border-radius:10px;min-width:22px;text-align:center;
+}
+.nav-item.active .count{background:rgba(59,130,246,.25);color:var(--primary)}
+
+.sidebar-footer{
+  padding:10px;border-top:1px solid var(--border);
+  display:flex;gap:8px;
+}
+.sidebar-footer button{
+  flex:1;padding:9px;border-radius:8px;font-size:12px;
+  background:var(--panel);border:1px solid var(--border);color:var(--text-2);
+  display:flex;align-items:center;justify-content:center;gap:5px;
+}
+.sidebar-footer button:hover{background:var(--panel-2);color:var(--text)}
+
+/* ========== 主内容区 ========== */
+.main{
+  margin-top:56px;height:calc(100% - 56px);
+  overflow-y:auto;padding:14px 12px 90px;
+}
+/* 面包屑 */
+.breadcrumb{
+  display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-3);
+  margin-bottom:12px;flex-wrap:wrap;
+}
+.breadcrumb b{color:var(--text-2);font-weight:500}
+.breadcrumb .sep{color:var(--text-3)}
+.breadcrumb .cur{color:var(--primary);font-weight:600}
+
+/* 视图切换：子分类卡片视图 */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+.cat-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 12px;cursor:pointer;transition:.15s;position:relative;overflow:hidden;
+}
+.cat-card:active{transform:scale(.97)}
+.cat-card:hover{border-color:var(--primary);background:var(--panel-2)}
+.cat-card .cat-ico{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--primary-soft),rgba(6,182,212,.15));
+  display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:8px;
+}
+.cat-card .cat-name{font-size:14px;font-weight:600;margin-bottom:2px}
+.cat-card .cat-count{font-size:11px;color:var(--text-3)}
+.cat-card .cat-arrow{position:absolute;top:14px;right:12px;color:var(--text-3);font-size:14px}
+
+/* 搜索栏 */
+.search-bar{
+  position:relative;margin-bottom:12px;
+}
+.search-bar input{
+  width:100%;padding:11px 12px 11px 38px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius-sm);color:var(--text);font-size:14px;
+}
+.search-bar input:focus{outline:none;border-color:var(--primary)}
+.search-bar .s-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:15px}
+
+/* 条目列表 */
+.list-head{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;
+}
+.list-head h3{font-size:15px;margin:0;font-weight:600}
+.list-head .sort-btn{
+  font-size:12px;color:var(--text-2);padding:5px 10px;
+  background:var(--panel);border:1px solid var(--border);border-radius:8px;
+}
+
+.item-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  margin-bottom:10px;overflow:hidden;cursor:pointer;transition:.15s;
+}
+.item-card:active{transform:scale(.98)}
+.item-card:hover{border-color:var(--border-2)}
+.item-card .thumb{
+  width:100%;height:130px;background:var(--panel-3);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-3);font-size:28px;position:relative;overflow:hidden;
+}
+.item-card .thumb img{width:100%;height:100%;object-fit:cover}
+.item-card .thumb .tag-top{
+  position:absolute;top:8px;left:8px;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(8px);
+  padding:3px 9px;border-radius:6px;font-size:11px;color:#fff;
+}
+.item-card .body{padding:12px}
+.item-card .name{font-size:15px;font-weight:600;margin-bottom:4px}
+.item-card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.item-card .meta span{
+  font-size:11px;color:var(--text-2);background:var(--panel-2);
+  padding:2px 8px;border-radius:6px;
+}
+.item-card .price{font-size:16px;font-weight:700;color:var(--warn)}
+.item-card .price small{font-size:11px;color:var(--text-3);font-weight:400}
+.item-card .desc{font-size:12px;color:var(--text-3);margin-top:6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item-card .creative-tags{
+  display:flex;gap:4px;flex-wrap:wrap;margin-top:8px;
+}
+.item-card .creative-tags span{
+  font-size:10px;padding:2px 6px;border-radius:5px;
+  background:rgba(6,182,212,.15);color:var(--accent);
+}
+
+/* 空状态 */
+.empty{
+  text-align:center;padding:50px 20px;color:var(--text-3);
+}
+.empty .ico{font-size:42px;margin-bottom:10px;opacity:.5}
+.empty .ttl{font-size:15px;margin-bottom:4px;color:var(--text-2)}
+.empty .sub{font-size:12px;margin-bottom:16px}
+.empty button{
+  padding:9px 22px;background:var(--primary);color:#fff;border-radius:8px;font-size:13px;
+}
+
+/* ========== 浮动新增按钮 ========== */
+.fab{
+  position:fixed;right:16px;bottom:24px;z-index:40;
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--primary-2));
+  color:#fff;font-size:28px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(59,130,246,.45);
+  border:none;
+}
+.fab:active{transform:scale(.92)}
+
+/* ========== 全屏弹窗（详情/编辑） ========== */
+.sheet-scrim{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:80;
+  opacity:0;visibility:hidden;transition:.2s;
+}
+.sheet-scrim.show{opacity:1;visibility:visible}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;top:0;z-index:90;
+  background:var(--bg-2);overflow-y:auto;
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.sheet.show{transform:translateY(0)}
+.sheet-head{
+  position:sticky;top:0;z-index:5;
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  background:var(--bg-2);border-bottom:1px solid var(--border);
+}
+.sheet-head .back{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--panel);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-2);
+}
+.sheet-head .s-title{flex:1;font-size:16px;font-weight:600}
+.sheet-head .s-title small{display:block;font-size:11px;color:var(--text-3);font-weight:400}
+.sheet-head .icon-btn{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--panel);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--text-2);
+}
+.sheet-head .icon-btn.danger{color:var(--danger)}
+.sheet-body{padding:14px}
+
+/* 详情页样式 */
+.detail-hero{
+  width:100%;height:200px;background:var(--panel-3);border-radius:var(--radius);
+  display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:40px;
+  margin-bottom:14px;overflow:hidden;position:relative;
+}
+.detail-hero img{width:100%;height:100%;object-fit:cover}
+.detail-hero .badge{
+  position:absolute;top:12px;left:12px;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(8px);
+  padding:5px 12px;border-radius:8px;font-size:12px;color:#fff;
+}
+.detail-name{font-size:20px;font-weight:700;margin-bottom:6px}
+.detail-price{font-size:22px;font-weight:700;color:var(--warn);margin-bottom:14px}
+.detail-price small{font-size:13px;color:var(--text-3);font-weight:400}
+
+.info-section{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px;margin-bottom:12px;
+}
+.info-section .is-title{
+  font-size:13px;font-weight:600;color:var(--text-2);
+  margin-bottom:10px;display:flex;align-items:center;gap:6px;
+}
+.info-section .is-title:before{
+  content:"";width:3px;height:14px;background:var(--primary);border-radius:2px;
+}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-grid .cell{font-size:13px}
+.info-grid .cell .k{color:var(--text-3);font-size:11px;margin-bottom:2px}
+.info-grid .cell .v{color:var(--text);font-weight:500}
+.info-grid .cell.full{grid-column:1/-1}
+
+.desc-text{font-size:13px;color:var(--text-2);line-height:1.7;white-space:pre-wrap}
+
+/* 图片画廊 */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.gallery .g-item{
+  aspect-ratio:1;background:var(--panel-3);border-radius:8px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:18px;
+}
+.gallery .g-item img{width:100%;height:100%;object-fit:cover}
+
+/* 创作素材区 */
+.creative-box{
+  background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(6,182,212,.08));
+  border:1px solid rgba(59,130,246,.2);border-radius:var(--radius);padding:14px;margin-bottom:12px;
+}
+.creative-box .cb-title{
+  font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+.creative-box .cb-block{margin-bottom:12px}
+.creative-box .cb-block:last-child{margin-bottom:0}
+.creative-box .cb-label{font-size:11px;color:var(--text-3);margin-bottom:4px}
+.creative-box .cb-content{
+  font-size:13px;color:var(--text-2);line-height:1.7;white-space:pre-wrap;
+  background:var(--panel);padding:10px;border-radius:8px;border:1px solid var(--border);
+}
+.creative-box .cb-content:empty:before{content:"暂无内容";color:var(--text-3)}
+.creative-tags-list{display:flex;flex-wrap:wrap;gap:6px}
+.creative-tags-list span{
+  font-size:11px;padding:3px 8px;border-radius:6px;
+  background:rgba(6,182,212,.15);color:var(--accent);
+}
+
+/* ========== 表单 ========== */
+.form-group{margin-bottom:14px}
+.form-group label{
+  display:block;font-size:12px;color:var(--text-2);margin-bottom:5px;font-weight:500;
+}
+.form-group label .req{color:var(--danger)}
+.form-control{
+  width:100%;padding:11px 12px;background:var(--panel);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  color:var(--text);font-size:14px;
+}
+.form-control:focus{outline:none;border-color:var(--primary);background:var(--panel-2)}
+textarea.form-control{resize:vertical;min-height:80px;line-height:1.6}
+select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7a99' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-hint{font-size:11px;color:var(--text-3);margin-top:4px}
+
+/* 图片上传 */
+.img-uploader{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.img-uploader .upload-slot{
+  aspect-ratio:1;border:1.5px dashed var(--border-2);border-radius:8px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--text-3);font-size:11px;gap:4px;cursor:pointer;position:relative;overflow:hidden;
+}
+.img-uploader .upload-slot:hover{border-color:var(--primary);color:var(--primary)}
+.img-uploader .upload-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.img-uploader .upload-slot .rm{
+  position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;
+  background:rgba(0,0,0,.6);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;
+  z-index:2;
+}
+.img-uploader .upload-slot .plus{font-size:20px}
+
+/* 底部操作按钮 */
+.sheet-actions{
+  display:flex;gap:10px;padding:14px;position:sticky;bottom:0;
+  background:var(--bg-2);border-top:1px solid var(--border);
+}
+.sheet-actions button{
+  flex:1;padding:13px;border-radius:10px;font-size:14px;font-weight:600;
+}
+.btn-cancel{background:var(--panel);border:1px solid var(--border);color:var(--text-2)}
+.btn-save{background:var(--primary);color:#fff}
+.btn-save:active{background:var(--primary-2)}
+
+/* ========== 设置/工具面板 ========== */
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 14px;text-align:center;cursor:pointer;
+}
+.tool-card:active{transform:scale(.97)}
+.tool-card .t-ico{font-size:26px;margin-bottom:8px}
+.tool-card .t-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.tool-card .t-desc{font-size:11px;color:var(--text-3)}
+
+/* Toast */
+.toast{
+  position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:var(--panel-3);border:1px solid var(--border-2);
+  padding:10px 18px;border-radius:10px;font-size:13px;color:var(--text);
+  z-index:200;opacity:0;transition:.25s;pointer-events:none;
+  box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{border-color:var(--success);color:var(--success)}
+.toast.error{border-color:var(--danger);color:var(--danger)}
+
+/* 分段控件 */
+.seg{
+  display:flex;background:var(--panel);border:1px solid var(--border);
+  border-radius:10px;padding:3px;margin-bottom:14px;
+}
+.seg button{
+  flex:1;padding:8px;font-size:13px;border-radius:7px;color:var(--text-2);font-weight:500;
+}
+.seg button.active{background:var(--primary);color:#fff}
+
+/* 桌面端适配 */
+@media(min-width:768px){
+  :root{--nav-w:300px}
+  .topbar{padding:0 20px}
+  .topbar .menu-btn{display:none}
+  .main{margin-left:var(--nav-w);padding:18px 24px 80px}
+  .sidebar{transform:translateX(0);box-shadow:none}
+  .scrim{display:none}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .sheet{left:50%;right:auto;width:560px;max-width:calc(100% - 32px);margin:32px auto;border-radius:16px;overflow:hidden}
+}
+@media(min-width:1100px){
+  .cat-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部栏 -->
+<div class="topbar">
+  <button class="menu-btn" onclick="toggleNav(true)"><span></span></button>
+  <div class="title">义乌房产创作工作台<small>房源管理 · 自媒体素材</small></div>
+  <button class="act-btn" onclick="openTools()" title="工具">⚙</button>
+</div>
+
+<!-- 遮罩 -->
+<div class="scrim" id="scrim" onclick="toggleNav(false)"></div>
+
+<!-- 侧边导航 -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-icon">🏠</div>
+      <div class="logo-text">义乌房产创作台<small>手机端工作台 v1.0</small></div>
+    </div>
+    <div class="stats">
+      <div class="stat-pill"><div class="num" id="statTotal">0</div><div class="lbl">总条目</div></div>
+      <div class="stat-pill"><div class="num" id="statCat">11</div><div class="lbl">分类</div></div>
+      <div class="stat-pill"><div class="num" id="statCreative">0</div><div class="lbl">已创作</div></div>
+    </div>
+  </div>
+  <div class="nav-scroll" id="navList"></div>
+  <div class="sidebar-footer">
+    <button onclick="exportData()">⬆ 导出</button>
+    <button onclick="document.getElementById('importFile').click()">⬇ 导入</button>
+    <button onclick="openTools()">⚙ 设置</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+  </div>
+</aside>
+
+<!-- 主内容区 -->
+<main class="main" id="main">
+  <div class="breadcrumb" id="breadcrumb"></div>
+  <div id="viewContainer"></div>
+</main>
+
+<!-- 浮动新增按钮 -->
+<button class="fab" id="fab" onclick="onFabClick()" style="display:none">+</button>
+
+<!-- 全屏弹窗 -->
+<div class="sheet-scrim" id="sheetScrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-head" id="sheetHead"></div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-actions" id="sheetActions" style="display:none"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ========================================================
+   数据模型与配置
+   ======================================================== */
+const STORAGE_KEY = 'ywfc_workbench_v1';
+
+// 11个一级菜单配置
+const MENU_CONFIG = [
+  {id:'yiwu',name:'义乌区域',icon:'📍',desc:'各街道房源汇总'},
+  {id:'shangpin',name:'商品房',icon:'🏢',desc:'全义乌商品房'},
+  {id:'chuizhi',name:'垂直房',icon:'🏗️',desc:'垂直住宅'},
+  {id:'changfang',name:'厂房',icon:'🏭',desc:'工业厂房'},
+  {id:'xiezilou',name:'写字楼',icon:'🏬',desc:'办公空间'},
+  {id:'zhaijidi',name:'宅基地',icon:'🏡',desc:'农村宅基地'},
+  {id:'huiqian',name:'回迁房',icon:'🏘️',desc:'回迁安置房'},
+  {id:'quanyi',name:'权益置换房',icon:'🔄',desc:'权益置换'},
+  {id:'tanwei',name:'摊位',icon:'⛺',desc:'市场摊位'},
+  {id:'shangpu',name:'商铺',icon:'🏪',desc:'商业铺面'},
+  {id:'bieshu',name:'别墅',icon:'🏰',desc:'独栋别墅'},
+];
+
+// 义乌区域子分类（12个街道/镇）
+const YIWU_AREAS = [
+  '北苑街道','福田街道','江东街道','稠江街道','后宅街道','城西街道',
+  '苏溪镇','廿三里街道','佛堂镇','赤岸镇','大陈镇','上溪镇'
+];
+
+// 字段模板配置（可后期扩展）
+const FIELD_TEMPLATES = {
+  // 通用基础字段
+  common: [
+    {key:'name',label:'名称',type:'text',required:true,placeholder:'如：某某小区/某某厂房'},
+    {key:'area_loc',label:'所在位置',type:'text',required:false,placeholder:'详细地址'},
+    {key:'price',label:'价格',type:'text',required:false,placeholder:'如：120万 / 8000元/㎡'},
+    {key:'area_size',label:'面积',type:'text',required:false,placeholder:'如：120㎡'},
+    {key:'contact',label:'联系方式',type:'text',required:false,placeholder:'电话/微信'},
+    {key:'status',label:'状态',type:'select',options:['待售','在售','已售','出租中','已租','意向中','空置'],required:false},
+  ],
+  // 商品房/住宅类扩展字段
+  residential: [
+    {key:'layout',label:'户型',type:'text',placeholder:'如：3室2厅2卫'},
+    {key:'floor',label:'楼层',type:'text',placeholder:'如：中楼层/共18层'},
+    {key:'orientation',label:'朝向',type:'select',options:['南','南北','东南','东','北','西','西南']},
+    {key:'decoration',label:'装修',type:'select',options:['毛坯','简装','精装','豪装','清水']},
+    {key:'year',label:'建成年份',type:'text',placeholder:'如：2018年'},
+    {key:'property_fee',label:'物业费',type:'text',placeholder:'如：2.5元/㎡·月'},
+  ],
+  // 厂房类扩展字段
+  industrial: [
+    {key:'cf_type',label:'厂房类型',type:'select',options:['标准厂房','重工业厂房','轻工业厂房','仓储','物流园','工业园']},
+    {key:'cf_floor_load',label:'承重',type:'text',placeholder:'如：500kg/㎡'},
+    {key:'cf_height',label:'层高',type:'text',placeholder:'如：8米'},
+    {key:'cf_electric',label:'用电',type:'text',placeholder:'如：315KW'},
+    {key:'cf_rent',label:'租金',type:'text',placeholder:'如：18元/㎡·月'},
+  ],
+  // 写字楼扩展字段
+  office: [
+    {key:'xz_level',label:'写字楼等级',type:'select',options:['甲级','乙级','丙级','普通']},
+    {key:'xz_rent',label:'租金',type:'text',placeholder:'如：45元/㎡·月'},
+    {key:'xz_property',label:'物业公司',type:'text',placeholder:''},
+  ],
+  // 商铺/摊位扩展字段
+  commercial: [
+    {key:'sp_type',label:'商铺类型',type:'select',options:['临街商铺','商场内铺','社区底商','步行街','专业市场','综合体']},
+    {key:'sp_flow',label:'人流量',type:'text',placeholder:'如：高/中/低 或 估算日均人次'},
+    {key:'sp_rent',label:'租金',type:'text',placeholder:'如：200元/㎡·月'},
+    {key:'sp_transfer',label:'转让费',type:'text',placeholder:'如：15万'},
+  ],
+  // 别墅扩展字段
+  villa: [
+    {key:'bs_type',label:'别墅类型',type:'select',options:['独栋','双拼','联排','叠拼','合院']},
+    {key:'bs_garden',label:'花园面积',type:'text',placeholder:'如：80㎡'},
+    {key:'bs_parking',label:'车位',type:'text',placeholder:'如：2个'},
+  ],
+  // 宅基地扩展字段
+  land: [
+    {key:'zjd_area',label:'土地面积',type:'text',placeholder:'如：120㎡'},
+    {key:'zjd_cert',label:'证件',type:'select',options:['有证','无证','集体土地证','待办']},
+    {key:'zjd_canbuild',label:'可建层数',type:'text',placeholder:'如：4层'},
+  ],
+  // 创作素材字段（所有类型通用）
+  creative: [
+    {key:'cr_hook',label:'🔥 爆款钩子',type:'textarea',placeholder:'吸引眼球的开头，如：义乌这个小区价格腰斩了？'},
+    {key:'cr_tags',label:'🏷 标签关键词',type:'text',placeholder:'用逗号分隔，如：义乌房产,福田街道,捡漏'},
+    {key:'cr_outline',label:'📝 内容大纲',type:'textarea',placeholder:'文章/视频结构大纲'},
+    {key:'cr_script',label:'🎬 视频脚本',type:'textarea',placeholder:'完整口播脚本'},
+    {key:'cr_selling',label:'💡 卖点提炼',type:'textarea',placeholder:'核心卖点 1.xxx 2.xxx 3.xxx'},
+    {key:'cr_risk',label:'⚠ 风险/坑点',type:'textarea',placeholder:'需要提醒观众的注意事项'},
+  ],
+};
+
+// 按菜单映射字段组
+const MENU_FIELDS = {
+  yiwu: ['common','residential'],
+  shangpin: ['common','residential'],
+  chuizhi: ['common','residential'],
+  changfang: ['common','industrial'],
+  xiezilou: ['common','office'],
+  zhaijidi: ['common','land'],
+  huiqian: ['common','residential'],
+  quanyi: ['common','residential'],
+  tanwei: ['common','commercial'],
+  shangpu: ['common','commercial'],
+  bieshu: ['common','villa'],
+};
+
+/* ========================================================
+   数据存储管理
+   ======================================================== */
+let DB = {items:[],subcats:{},meta:{version:1,created:Date.now()}};
+
+function loadDB(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      DB = JSON.parse(raw);
+      if(!DB.items) DB.items = [];
+      if(!DB.subcats) DB.subcats = {};
+      if(!DB.meta) DB.meta = {version:1,created:Date.now()};
+    }else{
+      initDefaultData();
+    }
+  }catch(e){
+    console.error('加载数据失败',e);
+    initDefaultData();
+  }
+}
+
+function saveDB(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(DB));
+    return true;
+  }catch(e){
+    toast('保存失败：'+e.message,'error');
+    return false;
+  }
+}
+
+// 初始化默认分类结构
+function initDefaultData(){
+  DB = {items:[],subcats:{},meta:{version:1,created:Date.now()}};
+  // 义乌区域：12个街道作为子分类
+  DB.subcats['yiwu'] = YIWU_AREAS.map(name=>({id:'yiwu_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name}));
+  // 其他菜单默认无子分类，可后续添加
+  MENU_CONFIG.forEach(m=>{
+    if(m.id!=='yiwu' && !DB.subcats[m.id]) DB.subcats[m.id]=[];
+  });
+  saveDB();
+}
+
+/* ========================================================
+   工具函数
+   ======================================================== */
+function uid(){return 'it_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function getMenu(id){return MENU_CONFIG.find(m=>m.id===id)}
+function getItemsByMenu(menuId){
+  return DB.items.filter(it=>it.menuId===menuId);
+}
+function getItemsBySubcat(menuId,subcatId){
+  return DB.items.filter(it=>it.menuId===menuId && it.subcatId===subcatId);
+}
+function getItem(id){return DB.items.find(it=>it.id===id)}
+function toast(msg,type){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.className='toast show'+(type?' '+type:'');
+  clearTimeout(window._toastT);
+  window._toastT=setTimeout(()=>el.className='toast',2200);
+}
+
+/* ========================================================
+   导航渲染
+   ======================================================== */
+function renderNav(){
+  const nav=document.getElementById('navList');
+  let html='<div class="nav-section-title">房源分类</div>';
+  MENU_CONFIG.forEach(m=>{
+    const count=getItemsByMenu(m.id).length;
+    const subcount=(DB.subcats[m.id]||[]).length;
+    const active = State.menuId===m.id ? 'active':'';
+    html+=`<div class="nav-item ${active}" onclick="selectMenu('${m.id}')">
+      <div class="ico">${m.icon}</div>
+      <div class="label">${m.name}</div>
+      <div class="count">${count}</div>
+    </div>`;
+  });
+  nav.innerHTML=html;
+  // 更新统计
+  document.getElementById('statTotal').textContent=DB.items.length;
+  const crCount=DB.items.filter(it=>it.creative&&(it.creative.cr_hook||it.creative.cr_script||it.creative.cr_outline)).length;
+  document.getElementById('statCreative').textContent=crCount;
+}
+
+/* ========================================================
+   状态管理
+   ======================================================== */
+const State={
+  menuId:null,        // 当前菜单
+  subcatId:null,      // 当前子分类（可选）
+  view:'list',        // list | detail | edit
+  editingId:null,     // 编辑中的条目ID
+  searchKey:'',
+};
+
+function selectMenu(menuId){
+  State.menuId=menuId;
+  State.subcatId=null;
+  State.searchKey='';
+  renderNav();
+  renderMain();
+  toggleNav(false);
+}
+
+function selectSubcat(subcatId){
+  State.subcatId=subcatId;
+  renderMain();
+}
+
+/* ========================================================
+   主内容渲染
+   ======================================================== */
+function renderMain(){
+  const bc=document.getElementById('breadcrumb');
+  const vc=document.getElementById('viewContainer');
+  const fab=document.getElementById('fab');
+  
+  if(!State.menuId){
+    vc.innerHTML=renderHome();
+    fab.style.display='none';
+    bc.innerHTML='';
+    return;
+  }
+  
+  const menu=getMenu(State.menuId);
+  const subcats=DB.subcats[State.menuId]||[];
+  
+  // 面包屑
+  let bcHtml=`<b>${menu.icon}</b> <span class="sep">/</span> <span class="cur">${menu.name}</span>`;
+  if(State.subcatId){
+    const sc=subcats.find(s=>s.id===State.subcatId);
+    if(sc) bcHtml+=` <span class="sep">/</span> <span class="cur">${sc.name}</span>`;
+  }
+  bc.innerHTML=bcHtml;
+  
+  // 视图内容
+  if(State.subcatId){
+    // 显示该子分类下的条目列表
+    fab.style.display='flex';
+    vc.innerHTML=renderItemList();
+  }else if(subcats.length>0){
+    // 显示子分类卡片
+    fab.style.display='none';
+    vc.innerHTML=renderSubcatGrid(subcats);
+  }else{
+    // 无子分类，直接显示条目列表
+    fab.style.display='flex';
+    vc.innerHTML=renderItemList();
+  }
+}
+
+// 首页
+function renderHome(){
+  const total=DB.items.length;
+  const cats=MENU_CONFIG.length;
+  return `<div style="text-align:center;padding:30px 20px 20px">
+    <div style="font-size:48px;margin-bottom:10px">🏠</div>
+    <h2 style="font-size:20px;margin:0 0 6px">欢迎使用义乌房产创作工作台</h2>
+    <p style="color:var(--text-3);font-size:13px;margin:0 0 20px">点左上角菜单选择分类开始管理</p>
+  </div>
+  <div class="cat-grid">
+    ${MENU_CONFIG.map(m=>{
+      const c=getItemsByMenu(m.id).length;
+      return `<div class="cat-card" onclick="selectMenu('${m.id}')">
+        <div class="cat-ico">${m.icon}</div>
+        <div class="cat-name">${m.name}</div>
+        <div class="cat-count">${c} 条数据</div>
+        <div class="cat-arrow">›</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+// 子分类网格
+function renderSubcatGrid(subcats){
+  const menu=getMenu(State.menuId);
+  let html=`<div class="list-head"><h3>${menu.name} · 子区域</h3>
+    <button class="sort-btn" onclick="addSubcat()">+ 添加子分类</button></div>`;
+  html+='<div class="cat-grid">';
+  subcats.forEach(sc=>{
+    const c=getItemsBySubcat(State.menuId,sc.id).length;
+    html+=`<div class="cat-card" onclick="selectSubcat('${sc.id}')">
+      <div class="cat-ico">📌</div>
+      <div class="cat-name">${sc.name}</div>
+      <div class="cat-count">${c} 条</div>
+      <div class="cat-arrow">›</div>
+    </div>`;
+  });
+  html+='</div>';
+  // 也显示全部条目入口
+  const allItems=getItemsByMenu(State.menuId);
+  if(allItems.length>0){
+    html+=`<div class="list-head" style="margin-top:14px"><h3>全部 ${menu.name}</h3></div>`;
+    html+=renderItemList(allItems);
+  }
+  return html;
+}
+
+// 条目列表
+function renderItemList(items){
+  if(!items) items=State.subcatId?getItemsBySubcat(State.menuId,State.subcatId):getItemsByMenu(State.menuId);
+  // 搜索过滤
+  if(State.searchKey){
+    const k=State.searchKey.toLowerCase();
+    items=items.filter(it=>(it.name||'').toLowerCase().includes(k)||(it.area_loc||'').toLowerCase().includes(k)||((it.creative&&it.creative.cr_tags)||'').toLowerCase().includes(k));
+  }
+  let html=`<div class="search-bar">
+    <span class="s-ico">🔍</span>
+    <input type="text" placeholder="搜索名称/位置/标签..." value="${State.searchKey}" oninput="onSearch(this.value)">
+  </div>`;
+  html+=`<div class="list-head"><h3>${items.length} 条记录</h3></div>`;
+  if(items.length===0){
+    html+=`<div class="empty"><div class="ico">📋</div>
+      <div class="ttl">暂无数据</div>
+      <div class="sub">点击右下角 + 添加第一条</div>
+      <button onclick="openEditor()">+ 新增条目</button></div>`;
+  }else{
+    items.forEach(it=>{
+      const tags=((it.creative&&it.creative.cr_tags)||'').split(/[,，]/).filter(Boolean).slice(0,3);
+      html+=`<div class="item-card" onclick="openDetail('${it.id}')">
+        <div class="thumb">${it.cover?`<img src="${it.cover}">`:'🏠'}
+          ${it.status?`<div class="tag-top">${it.status}</div>`:''}</div>
+        <div class="body">
+          <div class="name">${it.name||'未命名'}</div>
+          <div class="meta">
+            ${it.price?`<span>💰 ${it.price}</span>`:''}
+            ${it.area_size?`<span>📐 ${it.area_size}</span>`:''}
+            ${it.layout?`<span>🛏 ${it.layout}</span>`:''}
+            ${it.area_loc?`<span>📍 ${it.area_loc}</span>`:''}
+          </div>
+          ${it.desc?`<div class="desc">${it.desc}</div>`:''}
+          ${tags.length?`<div class="creative-tags">${tags.map(t=>`<span>#${t.trim()}</span>`).join('')}</div>`:''}
+        </div>
+      </div>`;
+    });
+  }
+  return html;
+}
+
+function onSearch(v){
+  State.searchKey=v;
+  const vc=document.getElementById('viewContainer');
+  vc.innerHTML=renderItemList();
+}
+
+/* ========================================================
+   详情查看
+   ======================================================== */
+function openDetail(id){
+  const it=getItem(id);
+  if(!it){toast('条目不存在','error');return}
+  const menu=getMenu(it.menuId);
+  const fieldGroups=MENU_FIELDS[it.menuId]||['common'];
+  
+  // 头部
+  document.getElementById('sheetHead').innerHTML=`
+    <button class="back" onclick="closeSheet()">‹</button>
+    <div class="s-title">${it.name||'详情'}<small>${menu?menu.name:''}</small></div>
+    <button class="icon-btn" onclick="openEditor('${it.id}')" title="编辑">✏</button>
+    <button class="icon-btn danger" onclick="deleteItem('${it.id}')" title="删除">🗑</button>`;
+  
+  // 正文
+  let body='';
+  // 封面
+  body+=`<div class="detail-hero">${it.cover?`<img src="${it.cover}">`:'🏠'}${it.status?`<div class="badge">${it.status}</div>`:''}</div>`;
+  body+=`<div class="detail-name">${it.name||'未命名'}</div>`;
+  if(it.price) body+=`<div class="detail-price">${it.price}<small> · ${it.area_size||''}</small></div>`;
+  
+  // 基础信息
+  body+=`<div class="info-section"><div class="is-title">基础信息</div><div class="info-grid">`;
+  fieldGroups.forEach(g=>{
+    (FIELD_TEMPLATES[g]||[]).forEach(f=>{
+      const val=it[f.key];
+      if(val) body+=`<div class="cell"><div class="k">${f.label}</div><div class="v">${val}</div></div>`;
+    });
+  });
+  body+=`</div></div>`;
+  
+  // 描述
+  if(it.desc){
+    body+=`<div class="info-section"><div class="is-title">详细描述</div><div class="desc-text">${it.desc}</div></div>`;
+  }
+  
+  // 图片画廊
+  if(it.images&&it.images.length){
+    body+=`<div class="info-section"><div class="is-title">图片(${it.images.length})</div><div class="gallery">`;
+    it.images.forEach(src=>{body+=`<div class="g-item" onclick="previewImg('${src}')"><img src="${src}"></div>`});
+    body+=`</div></div>`;
+  }
+  
+  // 创作素材
+  const cr=it.creative||{};
+  const hasCreative = Object.keys(cr).some(k=>cr[k]);
+  if(hasCreative){
+    body+=`<div class="creative-box"><div class="cb-title">✍ 创作素材</div>`;
+    if(cr.cr_hook) body+=`<div class="cb-block"><div class="cb-label">🔥 爆款钩子</div><div class="cb-content">${cr.cr_hook}</div></div>`;
+    if(cr.cr_tags){
+      const tags=cr.cr_tags.split(/[,，]/).filter(Boolean);
+      body+=`<div class="cb-block"><div class="cb-label">🏷 标签</div><div class="creative-tags-list">${tags.map(t=>`<span>#${t.trim()}</span>`).join('')}</div></div>`;
+    }
+    if(cr.cr_selling) body+=`<div class="cb-block"><div class="cb-label">💡 卖点提炼</div><div class="cb-content">${cr.cr_selling}</div></div>`;
+    if(cr.cr_outline) body+=`<div class="cb-block"><div class="cb-label">📝 内容大纲</div><div class="cb-content">${cr.cr_outline}</div></div>`;
+    if(cr.cr_script) body+=`<div class="cb-block"><div class="cb-label">🎬 视频脚本</div><div class="cb-content">${cr.cr_script}</div></div>`;
+    if(cr.cr_risk) body+=`<div class="cb-block"><div class="cb-label">⚠ 风险提示</div><div class="cb-content">${cr.cr_risk}</div></div>`;
+    body+=`</div>`;
+  }
+  
+  document.getElementById('sheetBody').innerHTML=body;
+  document.getElementById('sheetActions').style.display='none';
+  document.getElementById('sheetActions').innerHTML='';
+  openSheet();
+}
+
+function previewImg(src){
+  window.open(src,'_blank');
+}
+
+/* ========================================================
+   编辑器（新增/编辑）
+   ======================================================== */
+function openEditor(id){
+  const isEdit=!!id;
+  const it = isEdit ? getItem(id) : null;
+  const menu=getMenu(State.menuId);
+  const fieldGroups=MENU_FIELDS[State.menuId]||['common'];
+  const subcats=DB.subcats[State.menuId]||[];
+  
+  // 头部
+  const backHandler = isEdit ? "openDetail('" + id + "')" : 'closeSheet()';
+  document.getElementById('sheetHead').innerHTML=`
+    <button class="back" onclick="${backHandler}">‹</button>
+    <div class="s-title">${isEdit?'编辑条目':'新增条目'}<small>${menu?menu.name:''}</small></div>`;
+  
+  let body='';
+  
+  // 子分类选择（如果有）
+  if(subcats.length){
+    body+=`<div class="form-group"><label>所属子分类</label><select class="form-control" id="f_subcat">
+      ${subcats.map(s=>`<option value="${s.id}" ${it&&it.subcatId===s.id?'selected':''}>${s.name}</option>`).join('')}
+    </select></div>`;
+  }
+  
+  // 各字段组
+  fieldGroups.forEach(g=>{
+    const fields=FIELD_TEMPLATES[g]||[];
+    if(g!=='creative' && fields.length){
+      body+=`<div class="info-section" style="background:transparent;border:none;padding:0;margin-bottom:4px">
+        <div class="is-title">${g==='common'?'基础信息':g==='residential'?'住宅信息':g==='industrial'?'厂房信息':g==='office'?'写字楼信息':g==='commercial'?'商铺信息':g==='villa'?'别墅信息':g==='land'?'土地信息':g}</div>`;
+      // 两列布局部分
+      let gridItems='';
+      fields.forEach((f,i)=>{
+        const val = it ? (it[f.key]||'') : '';
+        const ctrl = renderFormControl(f,val);
+        if(f.type==='select'||f.type==='text'){
+          gridItems+=`<div class="form-group" style="margin-bottom:8px"><label>${f.label}${f.required?' <span class="req">*</span>':''}</label>${ctrl}</div>`;
+        }else{
+          gridItems+=`<div class="form-group" style="margin-bottom:8px"><label>${f.label}${f.required?' <span class="req">*</span>':''}</label>${ctrl}</div>`;
+        }
+      });
+      body+=gridItems+`</div>`;
+    }
+  });
+  
+  // 详细描述
+  body+=`<div class="form-group"><label>详细描述</label><textarea class="form-control" id="f_desc" placeholder="周边配套、交通、优缺点等" style="min-height:100px">${it?it.desc||'':''}</textarea></div>`;
+  
+  // 封面图
+  body+=renderImageUploader('cover','封面图',it?it.cover:'',false);
+  // 图片画廊
+  body+=renderImageUploader('images','图片画廊（最多9张）',it?it.images:[],true);
+  
+  // 创作素材
+  body+=`<div class="info-section" style="background:linear-gradient(135deg,rgba(59,130,246,.06),rgba(6,182,212,.06));border-color:rgba(59,130,246,.2);margin-top:14px">
+    <div class="is-title" style="color:var(--accent)">✍ 创作素材</div>`;
+  FIELD_TEMPLATES.creative.forEach(f=>{
+    const val = it&&it.creative ? (it.creative[f.key]||'') : '';
+    body+=`<div class="form-group" style="margin-bottom:10px"><label>${f.label}</label>${renderFormControl(f,val)}</div>`;
+  });
+  body+=`</div>`;
+  
+  document.getElementById('sheetBody').innerHTML=body;
+  
+  // 底部按钮
+  document.getElementById('sheetActions').style.display='flex';
+  const cancelHandler2 = isEdit ? "openDetail('" + id + "')" : 'closeSheet()';
+  document.getElementById('sheetActions').innerHTML=`
+    <button class="btn-cancel" onclick="${cancelHandler2}">取消</button>
+    <button class="btn-save" onclick="saveItem(${isEdit?'\''+id+'\'':''})">保存</button>`;
+  
+  openSheet();
+}
+
+function renderFormControl(f,val){
+  const id='f_'+f.key;
+  if(f.type==='select'){
+    return `<select class="form-control" id="${id}">
+      <option value="">请选择</option>
+      ${(f.options||[]).map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join('')}
+    </select>`;
+  }else if(f.type==='textarea'){
+    return `<textarea class="form-control" id="${id}" placeholder="${f.placeholder||''}" style="min-height:90px">${val}</textarea>`;
+  }else{
+    return `<input type="text" class="form-control" id="${id}" value="${val}" placeholder="${f.placeholder||''}">`;
+  }
+}
+
+function renderImageUploader(key,label,val,multi){
+  let imgs = multi ? (Array.isArray(val)?val:[]) : (val?[val]:[]);
+  const slotsCount = multi ? 9 : 1;
+  let slots='';
+  for(let i=0;i<slotsCount;i++){
+    const src=imgs[i];
+    slots+=`<div class="upload-slot" onclick="document.getElementById('file_${key}_${i}').click()">
+      ${src?`<img src="${src}"><div class="rm" onclick="event.stopPropagation();removeImg('${key}',${i})">×</div>`:'<span class="plus">+</span><span>添加</span>'}
+      <input type="file" accept="image/*" id="file_${key}_${i}" style="display:none" onchange="handleImgUpload(event,'${key}',${i},${multi})">
+    </div>`;
+  }
+  return `<div class="form-group"><label>${label}</label><div class="img-uploader" id="uploader_${key}">${slots}</div></div>`;
+}
+
+function handleImgUpload(e,key,idx,multi){
+  const file=e.target.files[0];
+  if(!file)return;
+  if(file.size>3*1024*1024){toast('图片不能超过3MB','error');return}
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const src=ev.target.result;
+    if(multi){
+      let imgs=window._tmp_imgs=window._tmp_imgs||{};
+      imgs[key]=imgs[key]||[];
+      imgs[key][idx]=src;
+      // 更新预览
+      const slot=e.target.closest('.upload-slot');
+      slot.innerHTML=`<img src="${src}"><div class="rm" onclick="event.stopPropagation();removeImg('${key}',${idx})">×</div>
+        <input type="file" accept="image/*" style="display:none" onchange="handleImgUpload(event,'${key}',${idx},true)">`;
+    }else{
+      window._tmp_imgs=window._tmp_imgs||{};
+      window._tmp_imgs[key]=src;
+      const slot=e.target.closest('.upload-slot');
+      slot.innerHTML=`<img src="${src}"><div class="rm" onclick="event.stopPropagation();removeImg('${key}',0)">×</div>
+        <input type="file" accept="image/*" style="display:none" onchange="handleImgUpload(event,'${key}',0,false)">`;
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeImg(key,idx){
+  if(window._tmp_imgs&&window._tmp_imgs[key]){
+    if(Array.isArray(window._tmp_imgs[key])){
+      window._tmp_imgs[key][idx]=undefined;
+    }else{
+      delete window._tmp_imgs[key];
+    }
+  }
+  // 标记移除（在saveItem时统一处理）
+  if(!window._rm_imgs)window._rm_imgs={};
+  if(!window._rm_imgs[key])window._rm_imgs[key]=[];
+  window._rm_imgs[key].push(idx);
+  // 刷新上传器UI
+  const uploader=document.getElementById('uploader_'+key);
+  if(uploader){
+    const isMulti = uploader.children.length>1;
+    const slot=uploader.children[idx];
+    slot.innerHTML='<span class="plus">+</span><span>添加</span>';
+    // 重新绑定input
+    const inp=document.createElement('input');
+    inp.type='file';inp.accept='image/*';inp.style.display='none';
+    inp.onchange=e=>handleImgUpload(e,key,idx,isMulti);
+    slot.appendChild(inp);
+    slot.onclick=()=>inp.click();
+  }
+}
+
+function saveItem(id){
+  const menuId=State.menuId;
+  const fieldGroups=MENU_FIELDS[menuId]||['common'];
+  const it = id ? getItem(id) : {id:uid(),menuId,created:Date.now()};
+  
+  // 子分类
+  const scEl=document.getElementById('f_subcat');
+  if(scEl) it.subcatId=scEl.value;
+  
+  // 各字段（基础+业务字段）
+  fieldGroups.forEach(g=>{
+    (FIELD_TEMPLATES[g]||[]).forEach(f=>{
+      const el=document.getElementById('f_'+f.key);
+      if(el){
+        it[f.key]=el.value.trim();
+        if(f.required&&!el.value.trim()){
+          toast(f.label+'必填','error');return;
+        }
+      }
+    });
+  });
+  
+  // 创作素材（所有类型都有）
+  it.creative = it.creative || {};
+  FIELD_TEMPLATES.creative.forEach(f=>{
+    const el=document.getElementById('f_'+f.key);
+    if(el) it.creative[f.key]=el.value.trim();
+  });
+  
+  // 描述
+  const descEl=document.getElementById('f_desc');
+  if(descEl) it.desc=descEl.value.trim();
+  
+  // 图片
+  if(!window._tmp_imgs)window._tmp_imgs={};
+  if(window._tmp_imgs.cover) it.cover=window._tmp_imgs.cover;
+  if(window._tmp_imgs.images){
+    it.images=it.images||[];
+    window._tmp_imgs.images.forEach((src,i)=>{if(src)it.images[i]=src});
+  }
+  // 处理移除
+  if(window._rm_imgs&&window._rm_imgs.images){
+    it.images=it.images.filter((_,i)=>!window._rm_imgs.images.includes(i));
+  }
+  if(!it.images)it.images=[];
+  
+  // 清理临时
+  window._tmp_imgs={};
+  window._rm_imgs={};
+  
+  it.updated=Date.now();
+  
+  if(!id)DB.items.push(it);
+  saveDB();
+  renderNav();
+  renderMain();
+  closeSheet();
+  toast('保存成功','success');
+}
+
+function deleteItem(id){
+  if(!confirm('确定删除该条目？此操作不可恢复。'))return;
+  DB.items=DB.items.filter(it=>it.id!==id);
+  saveDB();
+  renderNav();
+  renderMain();
+  closeSheet();
+  toast('已删除','success');
+}
+
+function onFabClick(){
+  if(!State.menuId){toast('请先选择分类','error');return}
+  openEditor();
+}
+
+/* ========================================================
+   子分类管理
+   ======================================================== */
+function addSubcat(){
+  const name=prompt('请输入子分类名称：');
+  if(!name||!name.trim())return;
+  if(!DB.subcats[State.menuId])DB.subcats[State.menuId]=[];
+  DB.subcats[State.menuId].push({id:'sc_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:name.trim()});
+  saveDB();
+  renderMain();
+  renderNav();
+  toast('已添加','success');
+}
+
+/* ========================================================
+   工具面板（设置）
+   ======================================================== */
+function openTools(){
+  document.getElementById('sheetHead').innerHTML=`
+    <button class="back" onclick="closeSheet()">‹</button>
+    <div class="s-title">工具与设置<small>数据管理</small></div>`;
+  document.getElementById('sheetBody').innerHTML=`
+    <div class="tool-grid">
+      <div class="tool-card" onclick="exportData()">
+        <div class="t-ico">📤</div><div class="t-name">导出数据</div><div class="t-desc">备份到JSON文件</div>
+      </div>
+      <div class="tool-card" onclick="document.getElementById('importFile').click()">
+        <div class="t-ico">📥</div><div class="t-name">导入数据</div><div class="t-desc">从JSON恢复</div>
+      </div>
+      <div class="tool-card" onclick="clearAllData()">
+        <div class="t-ico">🗑</div><div class="t-name">清空数据</div><div class="t-desc">谨慎操作</div>
+      </div>
+      <div class="tool-card" onclick="showAbout()">
+        <div class="t-ico">ℹ</div><div class="t-name">关于</div><div class="t-desc">版本信息</div>
+      </div>
+    </div>
+    <div class="info-section" style="margin-top:14px">
+      <div class="is-title">数据统计</div>
+      <div class="info-grid">
+        <div class="cell"><div class="k">总条目</div><div class="v">${DB.items.length}</div></div>
+        <div class="cell"><div class="k">分类数</div><div class="v">${MENU_CONFIG.length}</div></div>
+        <div class="cell"><div class="k">子分类数</div><div class="v">${Object.values(DB.subcats).reduce((s,a)=>s+a.length,0)}</div></div>
+        <div class="cell"><div class="k">存储大小</div><div class="v">${(JSON.stringify(DB).length/1024).toFixed(1)} KB</div></div>
+      </div>
+    </div>`;
+  document.getElementById('sheetActions').style.display='none';
+  openSheet();
+}
+
+function showAbout(){
+  alert('义乌房产创作工作台 v1.0\n\n本地存储，无需联网\n数据保存在浏览器中\n建议定期导出备份');
+}
+
+function exportData(){
+  const data=JSON.stringify(DB,null,2);
+  const blob=new Blob([data],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='义乌房产工作台_备份_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('已导出','success');
+}
+
+function importData(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(!data.items||!Array.isArray(data.items)){toast('文件格式错误','error');return}
+      if(!confirm(`将导入 ${data.items.length} 条数据，是否覆盖当前数据？\n（确定=覆盖，取消=合并）`)){
+        // 合并
+        data.items.forEach(it=>{if(!DB.items.find(x=>x.id===it.id))DB.items.push(it)});
+        if(data.subcats){
+          Object.keys(data.subcats).forEach(k=>{
+            if(!DB.subcats[k])DB.subcats[k]=data.subcats[k];
+            else data.subcats[k].forEach(s=>{if(!DB.subcats[k].find(x=>x.id===s.id))DB.subcats[k].push(s)});
+          });
+        }
+      }else{
+        DB=data;
+      }
+      saveDB();
+      renderNav();
+      renderMain();
+      closeSheet();
+      toast('导入成功','success');
+    }catch(err){
+      toast('导入失败：'+err.message,'error');
+    }
+    e.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+function clearAllData(){
+  if(!confirm('⚠ 警告：将清空所有数据且不可恢复！\n\n建议先导出备份。\n\n确认清空？'))return;
+  if(!confirm('再次确认：真的要清空全部数据吗？'))return;
+  localStorage.removeItem(STORAGE_KEY);
+  initDefaultData();
+  renderNav();
+  renderMain();
+  closeSheet();
+  toast('已清空','success');
+}
+
+/* ========================================================
+   通用弹窗控制
+   ======================================================== */
+function openSheet(){
+  document.getElementById('sheetScrim').classList.add('show');
+  document.getElementById('sheet').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){
+  document.getElementById('sheetScrim').classList.remove('show');
+  document.getElementById('sheet').classList.remove('show');
+  document.body.style.overflow='';
+  // 清理临时图片
+  window._tmp_imgs={};
+  window._rm_imgs={};
+}
+function toggleNav(show){
+  const sb=document.getElementById('sidebar');
+  const sc=document.getElementById('scrim');
+  if(show){sb.classList.add('show');sc.classList.add('show')}
+  else{sb.classList.remove('show');sc.classList.remove('show')}
+}
+
+/* ========================================================
+   初始化
+   ======================================================== */
+loadDB();
+renderNav();
+// 默认显示首页
+State.menuId=null;
+renderMain();
+
+// 关闭弹窗按返回键
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.getElementById('sheet').classList.contains('show'))closeSheet();
+    else if(document.getElementById('sidebar').classList.contains('show'))toggleNav(false);
+  }
+});
+</script>
+</body>
+</html>
