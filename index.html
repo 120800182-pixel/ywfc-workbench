@@ -2,33 +2,41 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0f172a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="义乌房产台">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="义乌房产信息管理 + 自媒体创作素材工作台">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>义乌房产创作工作台</title>
 <style>
 /* ========== 全局变量与重置 ========== */
 :root{
-  --bg:#0b1220;
-  --bg-2:#0f172a;
-  --panel:#111c30;
-  --panel-2:#16223a;
-  --panel-3:#1b2a47;
-  --border:#243352;
-  --border-2:#2d3f63;
-  --text:#e8eef7;
-  --text-2:#a7b4cc;
-  --text-3:#6b7a99;
-  --primary:#3b82f6;
-  --primary-2:#2563eb;
-  --primary-soft:rgba(59,130,246,.15);
-  --accent:#06b6d4;
-  --success:#10b981;
-  --warn:#f59e0b;
-  --danger:#ef4444;
-  --radius:14px;
-  --radius-sm:10px;
-  --shadow:0 8px 28px rgba(0,0,0,.35);
-  --nav-w:280px;
+  --bg:#0a0a0a;
+  --bg-2:#0f0f0f;
+  --panel:#141414;
+  --panel-2:#1a1a1a;
+  --panel-3:#1e1e1e;
+  --border:rgba(201,169,110,0.15);
+  --border-2:rgba(201,169,110,0.3);
+  --text:#ffffff;
+  --text-2:rgba(255,255,255,0.6);
+  --text-3:rgba(255,255,255,0.4);
+  --primary:#c9a96e;
+  --primary-2:#d4b87a;
+  --primary-soft:rgba(201,169,110,0.1);
+  --accent:#c9a96e;
+  --success:#27ae60;
+  --warn:#c9a96e;
+  --danger:#e74c3c;
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow:0 4px 20px rgba(0,0,0,0.4);
+  --nav-w:240px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%}
@@ -44,38 +52,38 @@ body{
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,textarea,select{font-family:inherit;font-size:15px}
 ::-webkit-scrollbar{width:6px;height:6px}
-::-webkit-scrollbar-thumb{background:#2d3f63;border-radius:3px}
+::-webkit-scrollbar-thumb{background:var(--primary);border-radius:3px}
 ::-webkit-scrollbar-track{background:transparent}
 
 /* ========== 顶部栏 ========== */
 .topbar{
   position:fixed;top:0;left:0;right:0;height:56px;z-index:50;
   display:flex;align-items:center;gap:12px;padding:0 14px;
-  background:linear-gradient(180deg,#0f172a,#0b1220);
+  background:var(--bg);
   border-bottom:1px solid var(--border);
 }
 .topbar .menu-btn{
-  width:40px;height:40px;border-radius:10px;
+  width:40px;height:40px;border-radius:8px;
   display:flex;align-items:center;justify-content:center;
   background:var(--panel-2);border:1px solid var(--border);
 }
-.topbar .menu-btn span{display:block;width:18px;height:2px;background:var(--text);position:relative;border-radius:2px}
+.topbar .menu-btn span{display:block;width:18px;height:2px;background:var(--primary);position:relative;border-radius:2px}
 .topbar .menu-btn span:before,.topbar .menu-btn span:after{
-  content:"";position:absolute;left:0;width:18px;height:2px;background:var(--text);border-radius:2px;
+  content:"";position:absolute;left:0;width:18px;height:2px;background:var(--primary);border-radius:2px;
 }
 .topbar .menu-btn span:before{top:-6px}
 .topbar .menu-btn span:after{top:6px}
 .topbar .title{font-size:17px;font-weight:600;flex:1;text-align:center}
 .topbar .title small{display:block;font-size:11px;color:var(--text-3);font-weight:400;margin-top:1px}
 .topbar .act-btn{
-  width:40px;height:40px;border-radius:10px;
+  width:40px;height:40px;border-radius:8px;
   display:flex;align-items:center;justify-content:center;font-size:20px;
   background:var(--panel-2);border:1px solid var(--border);color:var(--text-2);
 }
 
 /* ========== 侧边导航 ========== */
 .scrim{
-  position:fixed;inset:0;background:rgba(0,0,0,.55);
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
   opacity:0;visibility:hidden;transition:.25s;z-index:60;
 }
 .scrim.show{opacity:1;visibility:visible}
@@ -88,12 +96,12 @@ input,textarea,select{font-family:inherit;font-size:15px}
 .sidebar.show{transform:translateX(0)}
 .sidebar-header{
   padding:18px 16px 14px;border-bottom:1px solid var(--border);
-  background:linear-gradient(135deg,#16223a,#0f172a);
+  background:var(--bg-2);
 }
 .sidebar-header .logo{display:flex;align-items:center;gap:10px}
 .sidebar-header .logo-icon{
-  width:36px;height:36px;border-radius:10px;
-  background:linear-gradient(135deg,var(--primary),var(--accent));
+  width:36px;height:36px;border-radius:8px;
+  background:var(--primary);
   display:flex;align-items:center;justify-content:center;font-size:18px;
 }
 .sidebar-header .logo-text{font-size:15px;font-weight:600;line-height:1.2}
@@ -112,27 +120,32 @@ input,textarea,select{font-family:inherit;font-size:15px}
   letter-spacing:1px;font-weight:600;
 }
 .nav-item{
-  display:flex;align-items:center;gap:12px;padding:11px 12px;
-  border-radius:10px;margin:2px 0;cursor:pointer;
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+  border-radius:8px;margin:2px 0;cursor:pointer;
   color:var(--text-2);transition:.15s;border:1px solid transparent;
+  position:relative;
 }
-.nav-item:hover{background:var(--panel);color:var(--text)}
+.nav-item:hover{background:rgba(201,169,110,0.08);color:var(--primary)}
 .nav-item.active{
-  background:var(--primary-soft);color:var(--primary);
-  border-color:rgba(59,130,246,.3);font-weight:600;
+  background:rgba(201,169,110,0.12);color:var(--primary);
+  font-weight:600;
+}
+.nav-item.active:before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:3px;height:60%;background:var(--primary);border-radius:2px;
 }
 .nav-item .ico{
   width:30px;height:30px;border-radius:8px;
   background:var(--panel-2);display:flex;align-items:center;justify-content:center;
   font-size:15px;flex-shrink:0;
 }
-.nav-item.active .ico{background:var(--primary);color:#fff}
+.nav-item.active .ico{background:var(--primary);color:var(--bg)}
 .nav-item .label{flex:1;font-size:14px}
 .nav-item .count{
   font-size:11px;background:var(--panel-2);color:var(--text-3);
   padding:2px 7px;border-radius:10px;min-width:22px;text-align:center;
 }
-.nav-item.active .count{background:rgba(59,130,246,.25);color:var(--primary)}
+.nav-item.active .count{background:rgba(201,169,110,0.25);color:var(--primary)}
 
 .sidebar-footer{
   padding:10px;border-top:1px solid var(--border);
@@ -143,12 +156,12 @@ input,textarea,select{font-family:inherit;font-size:15px}
   background:var(--panel);border:1px solid var(--border);color:var(--text-2);
   display:flex;align-items:center;justify-content:center;gap:5px;
 }
-.sidebar-footer button:hover{background:var(--panel-2);color:var(--text)}
+.sidebar-footer button:hover{background:var(--panel-2);color:var(--primary)}
 
 /* ========== 主内容区 ========== */
 .main{
   margin-top:56px;height:calc(100% - 56px);
-  overflow-y:auto;padding:14px 12px 90px;
+  overflow-y:auto;padding:20px;
 }
 /* 面包屑 */
 .breadcrumb{
@@ -164,12 +177,13 @@ input,textarea,select{font-family:inherit;font-size:15px}
 .cat-card{
   background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
   padding:14px 12px;cursor:pointer;transition:.15s;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);
 }
 .cat-card:active{transform:scale(.97)}
-.cat-card:hover{border-color:var(--primary);background:var(--panel-2)}
+.cat-card:hover{border-color:var(--border-2);transform:translateY(-2px)}
 .cat-card .cat-ico{
   width:38px;height:38px;border-radius:10px;
-  background:linear-gradient(135deg,var(--primary-soft),rgba(6,182,212,.15));
+  background:var(--primary-soft);
   display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:8px;
 }
 .cat-card .cat-name{font-size:14px;font-weight:600;margin-bottom:2px}
@@ -182,7 +196,7 @@ input,textarea,select{font-family:inherit;font-size:15px}
 }
 .search-bar input{
   width:100%;padding:11px 12px 11px 38px;
-  background:var(--panel);border:1px solid var(--border);
+  background:var(--panel-2);border:1px solid rgba(255,255,255,0.1);
   border-radius:var(--radius-sm);color:var(--text);font-size:14px;
 }
 .search-bar input:focus{outline:none;border-color:var(--primary)}
@@ -194,16 +208,17 @@ input,textarea,select{font-family:inherit;font-size:15px}
 }
 .list-head h3{font-size:15px;margin:0;font-weight:600}
 .list-head .sort-btn{
-  font-size:12px;color:var(--text-2);padding:5px 10px;
-  background:var(--panel);border:1px solid var(--border);border-radius:8px;
+  font-size:12px;color:var(--primary);padding:5px 10px;
+  background:transparent;border:1px solid var(--border-2);border-radius:8px;
 }
 
 .item-card{
   background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
   margin-bottom:10px;overflow:hidden;cursor:pointer;transition:.15s;
+  box-shadow:var(--shadow);
 }
 .item-card:active{transform:scale(.98)}
-.item-card:hover{border-color:var(--border-2)}
+.item-card:hover{border-color:var(--border-2);transform:translateY(-2px)}
 .item-card .thumb{
   width:100%;height:130px;background:var(--panel-3);
   display:flex;align-items:center;justify-content:center;
@@ -222,7 +237,7 @@ input,textarea,select{font-family:inherit;font-size:15px}
   font-size:11px;color:var(--text-2);background:var(--panel-2);
   padding:2px 8px;border-radius:6px;
 }
-.item-card .price{font-size:16px;font-weight:700;color:var(--warn)}
+.item-card .price{font-size:16px;font-weight:700;color:var(--primary)}
 .item-card .price small{font-size:11px;color:var(--text-3);font-weight:400}
 .item-card .desc{font-size:12px;color:var(--text-3);margin-top:6px;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -231,7 +246,7 @@ input,textarea,select{font-family:inherit;font-size:15px}
 }
 .item-card .creative-tags span{
   font-size:10px;padding:2px 6px;border-radius:5px;
-  background:rgba(6,182,212,.15);color:var(--accent);
+  background:var(--primary-soft);color:var(--primary);
 }
 
 /* 空状态 */
@@ -242,17 +257,17 @@ input,textarea,select{font-family:inherit;font-size:15px}
 .empty .ttl{font-size:15px;margin-bottom:4px;color:var(--text-2)}
 .empty .sub{font-size:12px;margin-bottom:16px}
 .empty button{
-  padding:9px 22px;background:var(--primary);color:#fff;border-radius:8px;font-size:13px;
+  padding:9px 22px;background:var(--primary);color:var(--bg);border-radius:8px;font-size:13px;font-weight:600;
 }
 
 /* ========== 浮动新增按钮 ========== */
 .fab{
   position:fixed;right:16px;bottom:24px;z-index:40;
   width:54px;height:54px;border-radius:50%;
-  background:linear-gradient(135deg,var(--primary),var(--primary-2));
-  color:#fff;font-size:28px;
+  background:var(--primary);
+  color:var(--bg);font-size:28px;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 6px 20px rgba(59,130,246,.45);
+  box-shadow:0 6px 20px rgba(201,169,110,.45);
   border:none;
 }
 .fab:active{transform:scale(.92)}
@@ -302,7 +317,7 @@ input,textarea,select{font-family:inherit;font-size:15px}
   padding:5px 12px;border-radius:8px;font-size:12px;color:#fff;
 }
 .detail-name{font-size:20px;font-weight:700;margin-bottom:6px}
-.detail-price{font-size:22px;font-weight:700;color:var(--warn);margin-bottom:14px}
+.detail-price{font-size:22px;font-weight:700;color:var(--primary);margin-bottom:14px}
 .detail-price small{font-size:13px;color:var(--text-3);font-weight:400}
 
 .info-section{
@@ -334,11 +349,11 @@ input,textarea,select{font-family:inherit;font-size:15px}
 
 /* 创作素材区 */
 .creative-box{
-  background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(6,182,212,.08));
-  border:1px solid rgba(59,130,246,.2);border-radius:var(--radius);padding:14px;margin-bottom:12px;
+  background:var(--primary-soft);
+  border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px;
 }
 .creative-box .cb-title{
-  font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px;
+  font-size:13px;font-weight:600;color:var(--primary);margin-bottom:10px;
   display:flex;align-items:center;gap:6px;
 }
 .creative-box .cb-block{margin-bottom:12px}
@@ -352,7 +367,7 @@ input,textarea,select{font-family:inherit;font-size:15px}
 .creative-tags-list{display:flex;flex-wrap:wrap;gap:6px}
 .creative-tags-list span{
   font-size:11px;padding:3px 8px;border-radius:6px;
-  background:rgba(6,182,212,.15);color:var(--accent);
+  background:var(--primary-soft);color:var(--primary);
 }
 
 /* ========== 表单 ========== */
@@ -362,13 +377,13 @@ input,textarea,select{font-family:inherit;font-size:15px}
 }
 .form-group label .req{color:var(--danger)}
 .form-control{
-  width:100%;padding:11px 12px;background:var(--panel);
-  border:1px solid var(--border);border-radius:var(--radius-sm);
+  width:100%;padding:11px 12px;background:var(--panel-2);
+  border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-sm);
   color:var(--text);font-size:14px;
 }
-.form-control:focus{outline:none;border-color:var(--primary);background:var(--panel-2)}
+.form-control:focus{outline:none;border-color:var(--primary);background:var(--panel)}
 textarea.form-control{resize:vertical;min-height:80px;line-height:1.6}
-select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7a99' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c9a96e' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form-hint{font-size:11px;color:var(--text-3);margin-top:4px}
 
@@ -394,10 +409,11 @@ select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3C
   background:var(--bg-2);border-top:1px solid var(--border);
 }
 .sheet-actions button{
-  flex:1;padding:13px;border-radius:10px;font-size:14px;font-weight:600;
+  flex:1;padding:13px;border-radius:8px;font-size:14px;font-weight:600;
 }
-.btn-cancel{background:var(--panel);border:1px solid var(--border);color:var(--text-2)}
-.btn-save{background:var(--primary);color:#fff}
+.btn-cancel{background:transparent;border:1px solid var(--border-2);color:var(--primary)}
+.btn-cancel:hover{background:var(--primary-soft)}
+.btn-save{background:var(--primary);color:var(--bg)}
 .btn-save:active{background:var(--primary-2)}
 
 /* ========== 设置/工具面板 ========== */
@@ -407,6 +423,7 @@ select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3C
   padding:16px 14px;text-align:center;cursor:pointer;
 }
 .tool-card:active{transform:scale(.97)}
+.tool-card:hover{border-color:var(--border-2)}
 .tool-card .t-ico{font-size:26px;margin-bottom:8px}
 .tool-card .t-name{font-size:13px;font-weight:600;margin-bottom:2px}
 .tool-card .t-desc{font-size:11px;color:var(--text-3)}
@@ -415,7 +432,7 @@ select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3C
 .toast{
   position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(-20px);
   background:var(--panel-3);border:1px solid var(--border-2);
-  padding:10px 18px;border-radius:10px;font-size:13px;color:var(--text);
+  padding:10px 18px;border-radius:8px;font-size:13px;color:var(--text);
   z-index:200;opacity:0;transition:.25s;pointer-events:none;
   box-shadow:var(--shadow);
 }
@@ -426,26 +443,190 @@ select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3C
 /* 分段控件 */
 .seg{
   display:flex;background:var(--panel);border:1px solid var(--border);
-  border-radius:10px;padding:3px;margin-bottom:14px;
+  border-radius:8px;padding:3px;margin-bottom:14px;
 }
 .seg button{
   flex:1;padding:8px;font-size:13px;border-radius:7px;color:var(--text-2);font-weight:500;
 }
-.seg button.active{background:var(--primary);color:#fff}
+.seg button.active{background:var(--primary);color:var(--bg)}
+
+/* ========== 资讯中心 ========== */
+.feed-tabs{
+  display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;
+  padding-bottom:4px;-webkit-overflow-scrolling:touch;
+}
+.feed-tabs::-webkit-scrollbar{display:none}
+.feed-tab{
+  padding:7px 14px;border-radius:20px;font-size:13px;white-space:nowrap;
+  background:transparent;border:1px solid var(--border-2);color:var(--primary);
+  flex-shrink:0;
+}
+.feed-tab.active{background:var(--primary);color:var(--bg);border-color:var(--primary)}
+.feed-tab .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--primary);margin-left:5px;vertical-align:middle}
+
+.feed-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  margin-bottom:10px;overflow:hidden;cursor:pointer;transition:.15s;display:flex;
+  box-shadow:var(--shadow);
+}
+.feed-card:active{transform:scale(.98)}
+.feed-card:hover{border-color:var(--border-2);transform:translateY(-2px)}
+.feed-card .f-thumb{
+  width:110px;min-height:90px;background:var(--panel-3);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:22px;overflow:hidden;
+}
+.feed-card .f-thumb img{width:100%;height:100%;object-fit:cover}
+.feed-card .f-body{padding:10px 12px;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.feed-card .f-title{
+  font-size:14px;font-weight:600;line-height:1.4;margin-bottom:4px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.feed-card .f-desc{
+  font-size:12px;color:var(--text-3);line-height:1.4;margin-bottom:4px;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+}
+.feed-card .f-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--text-3)}
+.feed-card .f-meta .src{color:var(--primary)}
+.feed-card .f-meta .hot{color:var(--primary)}
+.feed-card .rank{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border-radius:4px;font-size:11px;font-weight:700;margin-right:6px;
+  background:var(--text-3);color:#fff;
+}
+.feed-card .rank.top{background:var(--danger)}
+.feed-card .rank.top2{background:var(--primary)}
+.feed-card .rank.top3{background:var(--success)}
+
+.pull-hint{
+  text-align:center;padding:12px;color:var(--text-3);font-size:12px;
+}
+.pull-hint.loading:before{
+  content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--text-3);
+  border-top-color:transparent;border-radius:50%;margin-right:6px;vertical-align:middle;
+  animation:spin 0.8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.refresh-btn{
+  display:flex;align-items:center;gap:6px;padding:6px 12px;
+  background:transparent;border:1px solid var(--border-2);border-radius:8px;
+  font-size:12px;color:var(--primary);
+}
+.refresh-btn:hover{background:var(--primary-soft)}
+.refresh-btn.spinning svg{animation:spin 0.8s linear infinite}
+
+/* 安全区适配（iPhone刘海/底部横条） */
+@supports(padding: max(0px)){
+  .topbar{padding-top:max(0px,env(safe-area-inset-top));height:calc(56px + env(safe-area-inset-top))}
+  .fab{bottom:calc(24px + env(safe-area-inset-bottom))}
+  .sidebar-footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .sheet-actions{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
 
 /* 桌面端适配 */
 @media(min-width:768px){
-  :root{--nav-w:300px}
+  :root{--nav-w:240px}
   .topbar{padding:0 20px}
   .topbar .menu-btn{display:none}
-  .main{margin-left:var(--nav-w);padding:18px 24px 80px}
+  .main{margin-left:var(--nav-w);padding:20px 24px 80px}
   .sidebar{transform:translateX(0);box-shadow:none}
   .scrim{display:none}
   .cat-grid{grid-template-columns:repeat(3,1fr)}
-  .sheet{left:50%;right:auto;width:560px;max-width:calc(100% - 32px);margin:32px auto;border-radius:16px;overflow:hidden}
+  .sheet{left:50%;right:auto;width:560px;max-width:calc(100% - 32px);margin:32px auto;border-radius:12px;overflow:hidden}
 }
 @media(min-width:1100px){
   .cat-grid{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ========== 商品房名录库 ========== */
+.bld-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;
+}
+.bld-stat{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 10px;text-align:center;
+}
+.bld-stat .num{font-size:22px;font-weight:700;color:var(--primary);line-height:1.2}
+.bld-stat .lbl{font-size:11px;color:var(--text-3);margin-top:2px}
+
+.bld-filters{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:10px;margin-bottom:12px;
+}
+.bld-filters .filter-row{display:flex;gap:8px;margin-bottom:8px}
+.bld-filters .filter-row:last-child{margin-bottom:0}
+.bld-filters select{
+  flex:1;padding:8px 28px 8px 10px;background:var(--panel-2);
+  border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-sm);
+  color:var(--text);font-size:13px;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c9a96e' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+}
+.bld-filters select:focus{outline:none;border-color:var(--primary)}
+.bld-filters input[type="number"]{
+  width:80px;padding:8px 10px;background:var(--panel-2);
+  border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-sm);
+  color:var(--text);font-size:13px;
+}
+.bld-filters input[type="number"]:focus{outline:none;border-color:var(--primary)}
+.bld-filters .price-sep{color:var(--text-3);display:flex;align-items:center;font-size:12px}
+
+.bld-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  margin-bottom:12px;overflow:hidden;cursor:pointer;transition:.15s;
+  box-shadow:var(--shadow);
+}
+.bld-card:active{transform:scale(.98)}
+.bld-card:hover{border-color:var(--border-2);transform:translateY(-2px)}
+.bld-card .bld-body{padding:14px}
+.bld-card .bld-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.bld-card .bld-name{font-size:17px;font-weight:700;line-height:1.3;flex:1}
+.bld-card .bld-status{
+  font-size:11px;padding:3px 10px;border-radius:12px;white-space:nowrap;flex-shrink:0;margin-left:8px;
+}
+.bld-card .bld-status.on{background:rgba(39,174,96,.15);color:var(--success);border:1px solid rgba(39,174,96,.3)}
+.bld-card .bld-status.off{background:rgba(255,255,255,.08);color:var(--text-3);border:1px solid rgba(255,255,255,.1)}
+.bld-card .bld-status.pre{background:rgba(201,169,110,.15);color:var(--primary);border:1px solid rgba(201,169,110,.3)}
+
+.bld-card .bld-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.bld-card .bld-tag{
+  font-size:11px;padding:2px 8px;border-radius:6px;
+  background:var(--panel-2);color:var(--text-2);
+}
+.bld-card .bld-tag.street{background:rgba(201,169,110,.1);color:var(--primary)}
+.bld-card .bld-tag.type{background:var(--panel-3);color:var(--text-2)}
+
+.bld-card .bld-school{
+  display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-2);
+  margin-bottom:8px;
+}
+.bld-card .bld-school .sch-name{color:var(--text)}
+.bld-card .bld-school .arrow{color:var(--primary);font-size:14px}
+
+.bld-card .bld-price{font-size:20px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.bld-card .bld-price small{font-size:12px;color:var(--text-3);font-weight:400}
+
+.bld-card .bld-features{display:flex;flex-wrap:wrap;gap:5px}
+.bld-card .bld-feat{
+  font-size:10px;padding:2px 7px;border-radius:5px;
+  background:var(--primary-soft);color:var(--primary);
+}
+
+.bld-card .bld-desc{font-size:12px;color:var(--text-3);margin-top:8px;line-height:1.5}
+
+/* 名录库浮动按钮文字版 */
+.fab-text{
+  position:fixed;right:16px;bottom:24px;z-index:40;
+  padding:13px 20px;border-radius:28px;
+  background:var(--primary);color:var(--bg);
+  font-size:14px;font-weight:600;
+  display:flex;align-items:center;gap:6px;
+  box-shadow:0 6px 20px rgba(201,169,110,.45);
+  border:none;
+}
+.fab-text:active{transform:scale(.92)}
+@supports(padding: max(0px)){
+  .fab-text{bottom:calc(24px + env(safe-area-inset-bottom))}
 }
 </style>
 </head>
@@ -512,7 +693,7 @@ const STORAGE_KEY = 'ywfc_workbench_v1';
 // 11个一级菜单配置
 const MENU_CONFIG = [
   {id:'yiwu',name:'义乌区域',icon:'📍',desc:'各街道房源汇总'},
-  {id:'shangpin',name:'商品房',icon:'🏢',desc:'全义乌商品房'},
+  {id:'shangpin',name:'商品房',icon:'🏢',desc:'全义乌商品房',hasDirectory:true},
   {id:'chuizhi',name:'垂直房',icon:'🏗️',desc:'垂直住宅'},
   {id:'changfang',name:'厂房',icon:'🏭',desc:'工业厂房'},
   {id:'xiezilou',name:'写字楼',icon:'🏬',desc:'办公空间'},
@@ -522,6 +703,10 @@ const MENU_CONFIG = [
   {id:'tanwei',name:'摊位',icon:'⛺',desc:'市场摊位'},
   {id:'shangpu',name:'商铺',icon:'🏪',desc:'商业铺面'},
   {id:'bieshu',name:'别墅',icon:'🏰',desc:'独栋别墅'},
+  {id:'feed',name:'资讯中心',icon:'📡',desc:'爆款视频/热点新闻/全网热榜',isFeed:true},
+  {id:'school',name:'学区查询',icon:'🎓',desc:'小学+初中+入学政策',isTool:'school'},
+  {id:'tax',name:'税费测算',icon:'🧮',desc:'满2年/不满2年税费对比',isTool:'tax'},
+  {id:'script',name:'视频文案',icon:'🎬',desc:'3秒钩子+口播脚本+话题标签',isTool:'script'},
 ];
 
 // 义乌区域子分类（12个街道/镇）
@@ -747,6 +932,31 @@ function renderMain(){
   }
   bc.innerHTML=bcHtml;
   
+  // 资讯中心：特殊渲染
+  if(menu.isFeed){
+    fab.style.display='none';
+    vc.innerHTML=renderFeedCenter();
+    loadFeedData(State.feedTab||'hot-videos');
+    return;
+  }
+  
+  // 商品房名录库：特殊渲染
+  if(menu.hasDirectory){
+    fab.style.display='flex';
+    fab.onclick = ()=>openBuildingEditor();
+    vc.innerHTML=renderBuildingDirectory();
+    return;
+  }
+  
+  // 工具型页面（学区/税费/文案）
+  if(menu.isTool){
+    fab.style.display='none';
+    if(menu.isTool==='school') vc.innerHTML=renderSchoolQuery();
+    else if(menu.isTool==='tax') vc.innerHTML=renderTaxCalc();
+    else if(menu.isTool==='script') vc.innerHTML=renderVideoScript();
+    return;
+  }
+
   // 视图内容
   if(State.subcatId){
     // 显示该子分类下的条目列表
@@ -1175,6 +1385,877 @@ function addSubcat(){
 }
 
 /* ========================================================
+   商品房名录库
+   ======================================================== */
+const DEFAULT_BUILDINGS = [
+  {id:'b1',name:'滨江金地·万家风华',street:'北苑街道',type:'高层',primarySchool:'稠城一小',middleSchool:'绣湖中学',avgPrice:32000,status:'在售',tags:['学区房','改善','品牌盘'],desc:'义乌标杆楼盘，北苑核心位置，配套成熟'},
+  {id:'b2',name:'望辰府',street:'福田街道',type:'高层+洋房',primarySchool:'宾王小学',middleSchool:'宾王中学',avgPrice:35000,status:'在售',tags:['学区房','改善','福田核心'],desc:'福田街道改善首选，紧邻国际商贸城'},
+  {id:'b3',name:'孝子祠和府',street:'稠江街道',type:'高层',primarySchool:'稠城一小',middleSchool:'绣湖中学',avgPrice:30000,status:'售罄',tags:['学区房','稠江'],desc:'稠江板块热盘，已售罄'},
+  {id:'b4',name:'下车门悦府',street:'稠江街道',type:'高层',primarySchool:'稠城三小',middleSchool:'稠州中学',avgPrice:28000,status:'在售',tags:['刚需','稠江'],desc:'稠江刚需上车盘，性价比高'},
+  {id:'b5',name:'秦塘府',street:'稠江街道',type:'高层',primarySchool:'香山小学',middleSchool:'稠州中学',avgPrice:26000,status:'在售',tags:['刚需','秦塘'],desc:'秦塘片区新盘，价格亲民'},
+  {id:'b6',name:'绿城兰园',street:'北苑街道',type:'洋房+别墅',primarySchool:'绣湖小学',middleSchool:'绣湖中学',avgPrice:45000,status:'在售',tags:['豪宅','别墅','绿城品牌'],desc:'北苑高端别墅洋房社区'},
+  {id:'b7',name:'久府和园',street:'江东街道',type:'高层',primarySchool:'江东一小',middleSchool:'江东中学',avgPrice:24000,status:'售罄',tags:['刚需','江东'],desc:'江东板块成熟社区'},
+  {id:'b8',name:'公园壹号',street:'后宅街道',type:'高层',primarySchool:'后宅小学',middleSchool:'后宅中学',avgPrice:22000,status:'在售',tags:['刚需','后宅'],desc:'后宅板块，公园旁宜居'},
+  {id:'b9',name:'桂语兰庭',street:'城西街道',type:'高层+洋房',primarySchool:'城西小学',middleSchool:'城西中学',avgPrice:25000,status:'在售',tags:['改善','城西'],desc:'城西品质洋房社区'},
+  {id:'b10',name:'向阳府',street:'稠江街道',type:'高层',primarySchool:'稠城三小',middleSchool:'稠州中学',avgPrice:29000,status:'在售',tags:['改善','稠江'],desc:'稠江改善盘，向阳路沿线'},
+  {id:'b11',name:'吾悦广场',street:'福田街道',type:'商住混合',primarySchool:'宾王小学',middleSchool:'宾王中学',avgPrice:33000,status:'在售',tags:['商圈','地铁房','商住'],desc:'福田商圈综合体上盖住宅'},
+  {id:'b12',name:'金麟府',street:'北苑街道',type:'高层+洋房',primarySchool:'稠城一小',middleSchool:'绣湖中学',avgPrice:38000,status:'在售',tags:['改善','学区房','北苑'],desc:'北苑高端改善社区'},
+  {id:'b13',name:'未来城',street:'后宅街道',type:'高层',primarySchool:'后宅小学',middleSchool:'后宅中学',avgPrice:21000,status:'期房',tags:['期房','刚需','后宅'],desc:'后宅新区期房，价格洼地'},
+  {id:'b14',name:'江滨绿都',street:'江东街道',type:'高层',primarySchool:'江东一小',middleSchool:'江东中学',avgPrice:23000,status:'在售',tags:['江景房','刚需','江东'],desc:'江东江景房，环境优美'},
+  {id:'b15',name:'商贸城公寓',street:'福田街道',type:'高层',primarySchool:'宾王小学',middleSchool:'宾王中学',avgPrice:27000,status:'在售',tags:['商住','投资','福田'],desc:'商贸城旁小户型公寓，投资佳品'},
+];
+
+function getBuildings(){
+  if(!DB.buildings){
+    DB.buildings = JSON.parse(JSON.stringify(DEFAULT_BUILDINGS));
+    saveDB();
+  }
+  return DB.buildings;
+}
+
+function renderBuildingDirectory(){
+  const buildings = getBuildings();
+  const streets = [...new Set(buildings.map(b=>b.street))].sort();
+  const schools = [...new Set(buildings.map(b=>b.primarySchool))].sort();
+  const onSale = buildings.filter(b=>b.status==='在售').length;
+  const schoolHouses = buildings.filter(b=>b.tags&&b.tags.includes('学区房')).length;
+
+  let html = `
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px">
+    <div style="background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center">
+      <div style="font-size:22px;font-weight:700;color:var(--primary)">${buildings.length}</div>
+      <div style="font-size:11px;color:var(--text-3)">小区总数</div>
+    </div>
+    <div style="background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center">
+      <div style="font-size:22px;font-weight:700;color:var(--success)">${onSale}</div>
+      <div style="font-size:11px;color:var(--text-3)">在售楼盘</div>
+    </div>
+    <div style="background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center">
+      <div style="font-size:22px;font-weight:700;color:var(--warn)">${schoolHouses}</div>
+      <div style="font-size:11px;color:var(--text-3)">学区房</div>
+    </div>
+  </div>
+  <div class="search-bar">
+    <span class="s-ico">🔍</span>
+    <input type="text" id="bldSearch" placeholder="搜索小区名称/学区/标签..." oninput="filterBuildings()" value="${State.bldSearch||''}">
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+    <select class="form-control" id="bldStreet" style="flex:1;min-width:100px;padding:8px" onchange="filterBuildings()">
+      <option value="">全部街道</option>
+      ${streets.map(s=>`<option value="${s}" ${State.bldStreet===s?'selected':''}>${s}</option>`).join('')}
+    </select>
+    <select class="form-control" id="bldSchool" style="flex:1;min-width:100px;padding:8px" onchange="filterBuildings()">
+      <option value="">全部小学</option>
+      ${schools.map(s=>`<option value="${s}" ${State.bldSchool===s?'selected':''}>${s}</option>`).join('')}
+    </select>
+    <select class="form-control" id="bldSort" style="flex:1;min-width:100px;padding:8px" onchange="filterBuildings()">
+      <option value="default">默认排序</option>
+      <option value="price-desc">价格↓</option>
+      <option value="price-asc">价格↑</option>
+    </select>
+  </div>
+  <div id="bldList"></div>`;
+
+  setTimeout(()=>filterBuildings(), 0);
+  return html;
+}
+
+function filterBuildings(){
+  const search = (document.getElementById('bldSearch')||{}).value || '';
+  const street = (document.getElementById('bldStreet')||{}).value || '';
+  const school = (document.getElementById('bldSchool')||{}).value || '';
+  const sort = (document.getElementById('bldSort')||{}).value || 'default';
+  State.bldSearch=search; State.bldStreet=street; State.bldSchool=school;
+
+  let list = getBuildings().filter(b=>{
+    if(search){
+      const k=search.toLowerCase();
+      if(!(b.name+b.primarySchool+b.middleSchool+b.tags.join('')).toLowerCase().includes(k)) return false;
+    }
+    if(street && b.street!==street) return false;
+    if(school && b.primarySchool!==school) return false;
+    return true;
+  });
+  if(sort==='price-desc') list.sort((a,b)=>b.avgPrice-a.avgPrice);
+  else if(sort==='price-asc') list.sort((a,b)=>a.avgPrice-b.avgPrice);
+
+  const container = document.getElementById('bldList');
+  if(!container) return;
+  if(list.length===0){
+    container.innerHTML = '<div class="empty"><div class="ico">🔍</div><div class="ttl">未找到匹配小区</div></div>';
+    return;
+  }
+  container.innerHTML = list.map((b,i)=>{
+    const statusColor = b.status==='在售'?'var(--success)':b.status==='售罄'?'var(--text-3)':'var(--warn)';
+    return `<div class="item-card" onclick="openBuildingDetail('${b.id}')">
+      <div class="body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div class="name">${b.name}</div>
+          <span style="font-size:11px;padding:2px 8px;border-radius:5px;background:${statusColor};color:#000;font-weight:600">${b.status}</span>
+        </div>
+        <div class="meta">
+          <span>📍 ${b.street}</span>
+          <span>🏠 ${b.type}</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin:6px 0;padding:8px;background:var(--panel-2);border-radius:8px;border-left:3px solid var(--primary)">
+          🎓 学区：${b.primarySchool} → ${b.middleSchool}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div class="price">${b.avgPrice}<small> 元/㎡</small></div>
+          <div class="creative-tags">${(b.tags||[]).map(t=>`<span>#${t}</span>`).join('')}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openBuildingDetail(id){
+  const b = getBuildings().find(x=>x.id===id);
+  if(!b) return;
+  document.getElementById('sheetHead').innerHTML = `
+    <button class="back" onclick="closeSheet()">‹</button>
+    <div class="s-title">${b.name}<small>${b.street} · ${b.type}</small></div>
+    <button class="icon-btn" onclick="openBuildingEditor('${id}')">✏</button>`;
+  document.getElementById('sheetBody').innerHTML = `
+    <div class="detail-name">${b.name}</div>
+    <div class="detail-price">${b.avgPrice.toLocaleString()} 元/㎡</div>
+    <div class="info-section">
+      <div class="is-title">基础信息</div>
+      <div class="info-grid">
+        <div class="cell"><div class="k">所属街道</div><div class="v">${b.street}</div></div>
+        <div class="cell"><div class="k">小区类型</div><div class="v">${b.type}</div></div>
+        <div class="cell"><div class="k">销售状态</div><div class="v">${b.status}</div></div>
+        <div class="cell"><div class="k">二手均价</div><div class="v">${b.avgPrice} 元/㎡</div></div>
+      </div>
+    </div>
+    <div class="info-section" style="border-color:var(--primary)">
+      <div class="is-title">🎓 学区信息</div>
+      <div class="info-grid">
+        <div class="cell"><div class="k">对应小学</div><div class="v" style="color:var(--primary)">${b.primarySchool}</div></div>
+        <div class="cell"><div class="k">对应初中</div><div class="v" style="color:var(--primary)">${b.middleSchool}</div></div>
+      </div>
+    </div>
+    ${b.desc?`<div class="info-section"><div class="is-title">楼盘描述</div><div class="desc-text">${b.desc}</div></div>`:''}
+    ${b.tags&&b.tags.length?`<div class="creative-tags-list">${b.tags.map(t=>`<span>#${t}</span>`).join('')}</div>`:''}`;
+  document.getElementById('sheetActions').style.display='none';
+  openSheet();
+}
+
+function openBuildingEditor(id){
+  const isEdit=!!id;
+  const b = isEdit ? getBuildings().find(x=>x.id===id) : {};
+  document.getElementById('sheetHead').innerHTML = `
+    <button class="back" onclick="${isEdit?`openBuildingDetail('${id}')`:'closeSheet()'}">‹</button>
+    <div class="s-title">${isEdit?'编辑楼盘':'新增楼盘'}<small>商品房名录库</small></div>`;
+  document.getElementById('sheetBody').innerHTML = `
+    <div class="form-group"><label>小区名称 <span class="req">*</span></label><input type="text" class="form-control" id="b_name" value="${b.name||''}" placeholder="如：滨江金地·万家风华"></div>
+    <div class="form-row">
+      <div class="form-group"><label>所属街道</label><select class="form-control" id="b_street">${YIWU_AREAS.map(s=>`<option ${b.street===s?'selected':''}>${s}</option>`).join('')}</select></div>
+      <div class="form-group"><label>小区类型</label><select class="form-control" id="b_type">
+        ${['高层','洋房','高层+洋房','别墅','商住混合','公寓'].map(t=>`<option ${b.type===t?'selected':''}>${t}</option>`).join('')}
+      </select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>对应小学</label><input type="text" class="form-control" id="b_ps" value="${b.primarySchool||''}" placeholder="如：稠城一小"></div>
+      <div class="form-group"><label>对应初中</label><input type="text" class="form-control" id="b_ms" value="${b.middleSchool||''}" placeholder="如：绣湖中学"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>二手均价(元/㎡)</label><input type="number" class="form-control" id="b_price" value="${b.avgPrice||''}" placeholder="如：32000"></div>
+      <div class="form-group"><label>销售状态</label><select class="form-control" id="b_status">
+        ${['在售','售罄','期房'].map(t=>`<option ${b.status===t?'selected':''}>${t}</option>`).join('')}
+      </select></div>
+    </div>
+    <div class="form-group"><label>标签(逗号分隔)</label><input type="text" class="form-control" id="b_tags" value="${(b.tags||[]).join(',')}" placeholder="如：学区房,改善,刚需"></div>
+    <div class="form-group"><label>楼盘描述</label><textarea class="form-control" id="b_desc" placeholder="周边配套、交通、特色等">${b.desc||''}</textarea></div>`;
+  document.getElementById('sheetActions').style.display='flex';
+  document.getElementById('sheetActions').innerHTML = `
+    <button class="btn-cancel" onclick="${isEdit?`openBuildingDetail('${id}')`:'closeSheet()'}">取消</button>
+    <button class="btn-save" onclick="saveBuilding(${isEdit?`'${id}'`:''})">保存</button>`;
+  openSheet();
+}
+
+function saveBuilding(id){
+  const name = document.getElementById('b_name').value.trim();
+  if(!name){toast('请填写小区名称','error');return}
+  const data = {
+    name,
+    street: document.getElementById('b_street').value,
+    type: document.getElementById('b_type').value,
+    primarySchool: document.getElementById('b_ps').value.trim(),
+    middleSchool: document.getElementById('b_ms').value.trim(),
+    avgPrice: parseInt(document.getElementById('b_price').value)||0,
+    status: document.getElementById('b_status').value,
+    tags: document.getElementById('b_tags').value.split(/[,，]/).map(t=>t.trim()).filter(Boolean),
+    desc: document.getElementById('b_desc').value.trim(),
+  };
+  if(id){
+    const idx = getBuildings().findIndex(b=>b.id===id);
+    if(idx>=0){ DB.buildings[idx] = {id, ...data}; }
+  } else {
+    data.id = 'b_'+Date.now().toString(36);
+    DB.buildings.push(data);
+  }
+  saveDB();
+  renderNav();
+  renderMain();
+  closeSheet();
+  toast('保存成功','success');
+}
+
+/* ========================================================
+   学区查询专项页
+   ======================================================== */
+const SCHOOL_DATA = [
+  {primarySchool:'稠城一小',middleSchool:'绣湖中学',area:'稠城/稠江片区',buildings:['滨江金地·万家风华','孝子祠和府','金麟府']},
+  {primarySchool:'绣湖小学',middleSchool:'绣湖中学',area:'稠城/北苑片区',buildings:['绿城兰园']},
+  {primarySchool:'宾王小学',middleSchool:'宾王中学',area:'福田片区',buildings:['望辰府','吾悦广场','商贸城公寓']},
+  {primarySchool:'稠城三小',middleSchool:'稠州中学',area:'稠江片区',buildings:['下车门悦府','向阳府']},
+  {primarySchool:'香山小学',middleSchool:'稠州中学',area:'稠江片区',buildings:['秦塘府']},
+  {primarySchool:'江东一小',middleSchool:'江东中学',area:'江东片区',buildings:['久府和园','江滨绿都']},
+  {primarySchool:'后宅小学',middleSchool:'后宅中学',area:'后宅片区',buildings:['公园壹号','未来城']},
+  {primarySchool:'城西小学',middleSchool:'城西中学',area:'城西片区',buildings:['桂语兰庭']},
+];
+
+const SCHOOL_POLICY = {
+  rules: [
+    {title:'三年一户',desc:'同一套住房在三年内只能安排一户家庭子女入学（含适龄儿童少年转学）。如房东子女三年内已使用该房产入学，买家子女需等待。'},
+    {title:'户籍要求',desc:'适龄儿童少年户籍须与父母（或法定监护人）户籍一致，且户籍地址与房产地址一致。'},
+    {title:'入学顺序',desc:'1. 房户一致优先；2. 有房无户；3. 有户无房；4. 无房无户（统筹安排）'},
+    {title:'报名时间',desc:'每年6月网上报名，7月现场核验，8月录取通知。具体以教育局当年通告为准。'},
+  ],
+  materials: [
+    '户口本（父母+适龄儿童）原件及复印件',
+    '房产证或不动产权证（原件及复印件）',
+    '父母身份证原件及复印件',
+    '儿童预防接种证',
+    '出生证明原件及复印件',
+    '婚姻证明（结婚证/离婚证+协议）',
+    '近三个月水电费缴费凭证（证明实际居住）',
+  ],
+};
+
+function renderSchoolQuery(){
+  let html = `
+  <div style="background:linear-gradient(135deg,rgba(201,169,110,0.08),rgba(201,169,110,0.02));border:1px solid var(--primary);border-radius:12px;padding:14px;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:600;color:var(--primary);margin-bottom:6px">🎓 义乌学区查询</div>
+    <div style="font-size:12px;color:var(--text-3)">点击查看对应学区房小区，入学政策、三年一户规则、报名材料</div>
+  </div>
+  <div class="search-bar">
+    <span class="s-ico">🔍</span>
+    <input type="text" id="schoolSearch" placeholder="搜索小学/初中/小区..." oninput="filterSchools()">
+  </div>
+  <div class="list-head"><h3>学区分布（${SCHOOL_DATA.length}组）</h3></div>
+  <div id="schoolList"></div>
+
+  <div class="list-head" style="margin-top:18px"><h3>📋 入学政策</h3></div>
+  <div class="info-section">
+    ${SCHOOL_POLICY.rules.map(r=>`
+      <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border)">
+        <div style="font-size:13px;font-weight:600;color:var(--primary);margin-bottom:4px">${r.title}</div>
+        <div style="font-size:12px;color:var(--text-2);line-height:1.6">${r.desc}</div>
+      </div>
+    `).join('')}
+  </div>
+
+  <div class="list-head"><h3>📝 报名所需材料</h3></div>
+  <div class="info-section">
+    ${SCHOOL_POLICY.materials.map((m,i)=>`
+      <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border)">
+        <span style="width:22px;height:22px;border-radius:50%;background:var(--primary);color:#000;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">${i+1}</span>
+        <span style="font-size:13px;color:var(--text)">${m}</span>
+      </div>
+    `).join('')}
+  </div>`;
+
+  setTimeout(()=>filterSchools(), 0);
+  return html;
+}
+
+function filterSchools(){
+  const search = (document.getElementById('schoolSearch')||{}).value || '';
+  const k = search.toLowerCase();
+  let list = SCHOOL_DATA.filter(s=>{
+    if(!k) return true;
+    return (s.primarySchool+s.middleSchool+s.area+s.buildings.join('')).toLowerCase().includes(k);
+  });
+  const container = document.getElementById('schoolList');
+  if(!container) return;
+  container.innerHTML = list.map(s=>`
+    <div class="item-card">
+      <div class="body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div class="name" style="font-size:16px">${s.primarySchool}</div>
+          <span style="font-size:11px;color:var(--text-3)">${s.area}</span>
+        </div>
+        <div style="font-size:13px;color:var(--primary);margin-bottom:8px;padding:8px;background:var(--panel-2);border-radius:8px">
+          🎓 ${s.primarySchool} → ${s.middleSchool}
+        </div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:6px">对应小区：</div>
+        <div class="creative-tags-list">
+          ${s.buildings.map(b=>`<span style="background:var(--panel-2);color:var(--text-2)" onclick="searchBuildingByName('${b}')">${b}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function searchBuildingByName(name){
+  selectMenu('shangpin');
+  setTimeout(()=>{
+    const inp = document.getElementById('bldSearch');
+    if(inp){ inp.value=name; filterBuildings(); }
+  }, 200);
+}
+
+/* ========================================================
+   税费测算页面
+   ======================================================== */
+function renderTaxCalc(){
+  return `
+  <div style="background:linear-gradient(135deg,rgba(201,169,110,0.08),rgba(201,169,110,0.02));border:1px solid var(--primary);border-radius:12px;padding:14px;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:600;color:var(--primary);margin-bottom:6px">🧮 义乌房产税费测算</div>
+    <div style="font-size:12px;color:var(--text-3)">支持商品房/垂直房/商铺/厂房/写字楼，满2年与不满2年对比</div>
+  </div>
+  <div class="info-section">
+    <div class="is-title">📝 输入信息</div>
+    <div class="form-group"><label>房屋总价（万元）<span class="req">*</span></label><input type="number" class="form-control" id="tax_total" value="200" placeholder="如：200" oninput="calcTax()"></div>
+    <div class="form-row">
+      <div class="form-group"><label>建筑面积（㎡）</label><input type="number" class="form-control" id="tax_area" value="100" placeholder="如：100" oninput="calcTax()"></div>
+      <div class="form-group"><label>房屋类型</label><select class="form-control" id="tax_type" onchange="calcTax()">
+        <option value="residential">商品房</option>
+        <option value="vertical">垂直房</option>
+        <option value="shop">商铺</option>
+        <option value="factory">厂房</option>
+        <option value="office">写字楼</option>
+      </select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>是否满2年</label><select class="form-control" id="tax_2year" onchange="calcTax()">
+        <option value="yes">满2年</option>
+        <option value="no">不满2年</option>
+      </select></div>
+      <div class="form-group"><label>是否首套</label><select class="form-control" id="tax_first" onchange="calcTax()">
+        <option value="yes">首套</option>
+        <option value="no">非首套</option>
+      </select></div>
+    </div>
+    <div class="form-group"><label>是否满5年且唯一住房</label><select class="form-control" id="tax_5only" onchange="calcTax()">
+      <option value="no">否</option>
+      <option value="yes">满5年唯一</option>
+    </select></div>
+  </div>
+  <div id="taxResult"></div>
+  <div style="background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:14px">
+    <div style="font-size:12px;color:var(--text-3);line-height:1.6">
+      💡 <b>税率说明（义乌）：</b><br>
+      • 契税：首套90㎡以下1%，90㎡以上1.5%；二套90㎡以下1%，90㎡以上2%；三套3%<br>
+      • 增值税：满2年免征（普通住宅）；非普通住宅/非住宅按差额5.3%<br>
+      • 个税：满5年唯一免征；否则1%或差额20%<br>
+      • 登记费：住宅80元，非住宅550元<br>
+      • 印花税：住宅免征；非住宅0.05%
+    </div>
+  </div>`;
+}
+
+function calcTax(){
+  const total = parseFloat(document.getElementById('tax_total').value)||0;
+  const area = parseFloat(document.getElementById('tax_area').value)||0;
+  const type = document.getElementById('tax_type').value;
+  const is2year = document.getElementById('tax_2year').value==='yes';
+  const isFirst = document.getElementById('tax_first').value==='yes';
+  const is5only = document.getElementById('tax_5only').value==='yes';
+  const totalPrice = total * 10000;
+
+  // 契税
+  let deedRate;
+  if(type==='residential'||type==='vertical'){
+    if(isFirst){
+      deedRate = area<=90 ? 0.01 : 0.015;
+    } else {
+      deedRate = area<=90 ? 0.01 : 0.02;
+    }
+  } else {
+    deedRate = 0.03;
+  }
+  const deed = totalPrice * deedRate;
+
+  // 增值税
+  let addedTax = 0;
+  const isResidential = (type==='residential'||type==='vertical');
+  if(!is2year){
+    addedTax = totalPrice * 0.053;
+  } else if(!isResidential){
+    addedTax = totalPrice * 0.053;
+  }
+
+  // 个税
+  let incomeTax = 0;
+  if(!(is5only && isResidential)){
+    incomeTax = totalPrice * 0.01;
+  }
+
+  // 登记费
+  const regFee = isResidential ? 80 : 550;
+
+  // 印花税
+  const stampTax = isResidential ? 0 : totalPrice * 0.0005;
+
+  const totalCost = deed + addedTax + incomeTax + regFee + stampTax;
+
+  const result = document.getElementById('taxResult');
+  if(!result) return;
+  result.innerHTML = `
+  <div class="info-section" style="border-color:var(--primary)">
+    <div class="is-title">💰 测算结果</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="cell"><div class="k">契税（${(deedRate*100).toFixed(1)}%）</div><div class="v" style="color:var(--primary)">${deed.toLocaleString()}元</div></div>
+      <div class="cell"><div class="k">增值税（5.3%）</div><div class="v" style="color:${addedTax>0?'var(--danger)':'var(--success)'}">${addedTax>0?addedTax.toLocaleString()+'元':'免征'}</div></div>
+      <div class="cell"><div class="k">个人所得税</div><div class="v" style="color:${incomeTax>0?'var(--warn)':'var(--success)'}">${incomeTax>0?incomeTax.toLocaleString()+'元':'免征'}</div></div>
+      <div class="cell"><div class="k">登记费</div><div class="v">${regFee}元</div></div>
+      <div class="cell"><div class="k">印花税</div><div class="v">${stampTax>0?stampTax.toLocaleString()+'元':'免征'}</div></div>
+      <div class="cell" style="grid-column:1/-1;border-top:1px solid var(--border);padding-top:8px;margin-top:4px">
+        <div class="k">税费合计</div>
+        <div class="v" style="font-size:22px;font-weight:700;color:var(--primary)">${totalCost.toLocaleString()}元</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(39,174,96,0.08);border:1px solid var(--success);border-radius:10px;padding:12px;margin-top:10px;font-size:12px;color:var(--success)">
+    ✅ ${is2year&&isResidential?'满2年住宅免征增值税，节省显著':'当前条件下增值税较多，建议持有满2年后交易'}
+  </div>`;
+}
+
+/* ========================================================
+   视频选题&文案生成页
+   ======================================================== */
+const SCRIPT_TEMPLATES = {
+  hooks: [
+    '在义乌买房，这个小区价格腰斩了！',
+    '义乌家长注意！这个学区房3年涨了50%',
+    '别再乱买了！义乌这5个小区千万别碰',
+    '同样300万，义乌买商品房还是垂直房？',
+    '义乌刚需上车！这个盘首付只要30万',
+    '义乌别墅暴跌！现在抄底还是再等等？',
+    '刚满2年的万家风华，税费竟然差了这么多',
+    '义乌这个商铺月租2万，回报率8%！',
+    '厂房投资必看！义乌这片工业区租金翻倍了',
+    '义乌宅基地新政出台，农民要发财了？',
+  ],
+  scripts: {
+    '商品房': `【开头·3秒钩子】
+在义乌买房，你绝对不知道这个秘密！
+
+【痛点引入·10秒】
+很多家人们在义乌看房，看了十几个盘还是下不了手，为什么？因为信息差！今天我就把义乌商品房的内幕全部告诉你。
+
+【核心内容·30秒】
+第一，选地段。北苑、福田是核心，但价格已经3万+；预算有限看后宅、城西，2万出头就能上车。
+第二，看学区。稠城一小+绣湖中学是顶配，但有三年一户限制，买之前一定要查清楚。
+第三，算税费。满2年和不满2年，200万的房子税差将近10万！
+
+【结尾·引导】
+想知道你关注的小区到底值不值？评论区告诉我小区名，我帮你免费测算！
+
+【话题标签】
+#义乌房产 #义乌买房 #义乌商品房 #刚需上车 #学区房`,
+    '别墅': `【开头·3秒钩子】
+义乌的别墅，正在被这群人悄悄抄底！
+
+【痛点引入·10秒】
+去年450万的别墅，今年380万都没人要。但现在，反而是入手的最佳时机。
+
+【核心内容·30秒】
+第一，绿城兰园。北苑核心，洋房+别墅，单价4万5，义乌天花板。
+第二，选别墅要看容积率。低于1.0才叫真别墅，高于1.5就是联排挤一起。
+第三，别墅的隐形成本。物业费、维护费一年至少5万，装修预算准备100万起。
+
+【结尾·引导】
+预算500万想在义乌买别墅？私信我，给你最专业的方案。
+
+【话题标签】
+#义乌别墅 #豪宅 #义乌房产 #别墅投资`,
+    '垂直房': `【开头·3秒钩子】
+义乌垂直房 vs 商品房，选错亏百万！
+
+【核心内容】
+垂直房优势：独立门户、可出租、土地归自己。但产权要查清，很多是小产权无法贷款。
+商品房优势：配套成熟、产权清晰、可按揭。但公摊大、物业费高。
+
+【结尾】
+投资选垂直房，自住选商品房。想知道具体怎么选？评论区留言！
+
+【话题标签】
+#义乌垂直房 #义乌买房 #房产投资`,
+    '商铺': `【开头·3秒钩子】
+义乌这个商铺，月租2万，8年回本！
+
+【核心内容】
+看商铺三要素：人流量、业态、租约。
+福田商贸城旁的临街铺，日均人流过万；社区底商看入住率；专业市场看产业支撑。
+税费提醒：商铺契税3%，增值税5.3%无满2年优惠，交易成本比住宅高很多。
+
+【话题标签】
+#义乌商铺 #商铺投资 #商业地产`,
+    '厂房': `【开头·3秒钩子】
+义乌厂房租金暴涨！这片工业区一年涨了30%
+
+【核心内容】
+苏溪、佛堂工业区是首选，标准厂房租金18-25元/㎡/月。
+投资厂房要看：层高8米以上、承重500kg+、用电315KW以上。
+厂房交易税费高：契税3%，增值税差额5.3%，个税差额20%。
+
+【话题标签】
+#义乌厂房 #工业地产 #厂房投资`,
+  },
+  tags: [
+    '#义乌房产','#义乌买房','#义乌二手房','#义乌学区房','#义乌刚需',
+    '#义乌别墅','#义乌商铺','#义乌厂房','#义乌租房','#义乌房价',
+    '#房产干货','#买房攻略','#学区房','#二手房交易','#房产投资',
+    '#义乌北苑','#义乌福田','#义乌稠江','#义乌江东','#义乌后宅',
+  ],
+};
+
+function renderVideoScript(){
+  const types = Object.keys(SCRIPT_TEMPLATES.scripts);
+  return `
+  <div style="background:linear-gradient(135deg,rgba(201,169,110,0.08),rgba(201,169,110,0.02));border:1px solid var(--primary);border-radius:12px;padding:14px;margin-bottom:14px">
+    <div style="font-size:14px;font-weight:600;color:var(--primary);margin-bottom:6px">🎬 视频选题 & 文案生成</div>
+    <div style="font-size:12px;color:var(--text-3)">3秒钩子库 + 口播脚本模板 + 抖音话题标签，按房源类型一键匹配</div>
+  </div>
+
+  <div class="list-head"><h3>🔥 3秒爆款钩子库（${SCRIPT_TEMPLATES.hooks.length}条）</h3></div>
+  <div id="hookList">
+    ${SCRIPT_TEMPLATES.hooks.map((h,i)=>`
+      <div class="item-card" onclick="copyText('${h.replace(/'/g,"\\'")}')">
+        <div class="body">
+          <div style="display:flex;align-items:flex-start;gap:8px">
+            <span style="background:var(--primary);color:#000;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">${i+1}</span>
+            <div style="font-size:13px;line-height:1.5">${h}</div>
+          </div>
+        </div>
+      </div>
+    `).join('')}
+  </div>
+
+  <div class="list-head" style="margin-top:18px"><h3>📝 口播脚本模板</h3></div>
+  <div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto">
+    ${types.map((t,i)=>`<div class="feed-tab ${i===0?'active':''}" onclick="switchScriptType('${t}',this)">${t}</div>`).join('')}
+  </div>
+  <div class="info-section" id="scriptContent">
+    ${renderScriptContent(types[0])}
+  </div>
+
+  <div class="list-head" style="margin-top:18px"><h3>🏷 抖音话题标签库（${SCRIPT_TEMPLATES.tags.length}个）</h3></div>
+  <div class="info-section">
+    <div class="creative-tags-list" style="gap:6px">
+      ${SCRIPT_TEMPLATES.tags.map(t=>`<span onclick="copyText('${t}')" style="cursor:pointer">${t}</span>`).join('')}
+    </div>
+    <button class="btn-save" style="width:100%;margin-top:12px" onclick="copyText('${SCRIPT_TEMPLATES.tags.join(' ')}')">📋 一键复制全部标签</button>
+  </div>`;
+}
+
+function renderScriptContent(type){
+  const script = SCRIPT_TEMPLATES.scripts[type] || '';
+  return `<div style="font-size:13px;color:var(--text-2);line-height:1.8;white-space:pre-wrap;background:var(--panel-2);padding:14px;border-radius:10px;border:1px solid var(--border)">${script}</div>
+  <button class="btn-save" style="width:100%;margin-top:12px" onclick="copyText(${JSON.stringify(script)})">📋 一键复制脚本</button>`;
+}
+
+function switchScriptType(type, el){
+  document.querySelectorAll('.feed-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('scriptContent').innerHTML = renderScriptContent(type);
+}
+
+function copyText(text){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>toast('已复制','success'));
+  } else {
+    const ta=document.createElement('textarea');
+    ta.value=text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+    toast('已复制','success');
+  }
+}
+
+
+/* ========================================================
+   资讯中心（接入真实数据 API）
+   ======================================================== */
+const FEED_TABS = [
+  {id:'hot-videos', name:'爆款视频榜', icon:'🔥'},
+  {id:'house-news', name:'房产热点', icon:'📰'},
+  {id:'yiwu-houses', name:'义乌房源', icon:'🏠'},
+  {id:'all-hot', name:'全网热榜', icon:'📊'},
+];
+
+// API 基础地址（同源后端）
+const API_BASE = (location.hostname==='localhost'||location.hostname==='127.0.0.1')
+  ? 'http://localhost:3001/api'
+  : '/api';
+
+State.feedTab = State.feedTab || 'hot-videos';
+State.feedCache = State.feedCache || {};
+State.feedLoading = false;
+State.autoRefreshTimer = null;
+
+function renderFeedCenter(){
+  const tabs = FEED_TABS.map(t=>`<div class="feed-tab ${State.feedTab===t.id?'active':''}" onclick="switchFeedTab('${t.id}')">${t.icon} ${t.name}</div>`).join('');
+  return `<div class="feed-tabs">${tabs}</div>
+    <div class="list-head">
+      <h3 id="feedTitle">加载中...</h3>
+      <button class="refresh-btn" id="refreshBtn" onclick="refreshFeed()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+        刷新
+      </button>
+    </div>
+    <div id="feedList"><div class="pull-hint loading">加载中</div></div>`;
+}
+
+function switchFeedTab(tabId){
+  State.feedTab = tabId;
+  renderMain();
+}
+
+async function loadFeedData(tabId){
+  const list = document.getElementById('feedList');
+  const titleEl = document.getElementById('feedTitle');
+  if(!list) return;
+  
+  // 先用缓存显示
+  if(State.feedCache[tabId]){
+    renderFeedList(tabId, State.feedCache[tabId]);
+    const updated = State.feedCache[tabId]._updated;
+    titleEl && (titleEl.textContent = FEED_TABS.find(t=>t.id===tabId).name + ' · ' + new Date(updated).toLocaleTimeString());
+  }else{
+    list.innerHTML = '<div class="pull-hint loading">正在抓取最新数据</div>';
+  }
+  
+  // 启动自动刷新定时器（5分钟）
+  if(State.autoRefreshTimer) clearInterval(State.autoRefreshTimer);
+  State.autoRefreshTimer = setInterval(()=>{
+    if(State.menuId==='feed') loadFeedData(State.feedTab);
+  }, 5*60*1000);
+  
+  // 网络请求
+  try{
+    State.feedLoading = true;
+    updateRefreshBtn();
+    const res = await fetch(API_BASE+'/'+tabId, {cache:'no-store'});
+    const json = await res.json();
+    if(json.code===0){
+      json.data._updated = Date.now();
+      State.feedCache[tabId] = json.data;
+      renderFeedList(tabId, json.data);
+      const tEl = document.getElementById('feedTitle');
+      tEl && (tEl.textContent = FEED_TABS.find(t=>t.id===tabId).name + ' · 更新于 ' + new Date().toLocaleTimeString());
+    }else{
+      throw new Error(json.msg||'接口异常');
+    }
+  }catch(e){
+    const errHtml = `<div class="empty"><div class="ico">⚠</div><div class="ttl">数据加载失败</div><div class="sub">${e.message}</div><button onclick="refreshFeed()">重试</button></div>`;
+    if(!State.feedCache[tabId]) list.innerHTML = errHtml;
+    else toast('刷新失败: '+e.message,'error');
+  }finally{
+    State.feedLoading = false;
+    updateRefreshBtn();
+  }
+}
+
+function updateRefreshBtn(){
+  const btn = document.getElementById('refreshBtn');
+  if(btn){
+    btn.classList.toggle('spinning', State.feedLoading);
+    btn.querySelector('span') ? btn.querySelector('span').textContent = State.feedLoading?'刷新中':'刷新' : null;
+  }
+}
+
+function refreshFeed(){
+  if(State.feedLoading) return;
+  // 强制绕过缓存
+  delete State.feedCache[State.feedTab];
+  loadFeedData(State.feedTab);
+}
+
+function renderFeedList(tabId, data){
+  const list = document.getElementById('feedList');
+  if(!list) return;
+  let items = [];
+  let html = '';
+  
+  if(tabId==='hot-videos'){
+    items = (data.hot_list||[]).map((x,i)=>({
+      title:x.title, desc:x.query||'', img:x.img, link:x.url,
+      source:'头条热榜', hot:x.hot, rank:i+1
+    }));
+  }else if(tabId==='house-news'){
+    items = (data.list||[]).map((x,i)=>({
+      title:x.title, desc:x.desc, img:x.img, link:x.link,
+      source:x.source, pubDate:x.pubDate, rank:i+1
+    }));
+  }else if(tabId==='yiwu-houses'){
+    items = (data.list||[]).map((x,i)=>({
+      title:x.title, desc:x.desc, img:x.img, link:x.link,
+      source:x.source, hot:x.hot, type:x.type, rank:i+1
+    }));
+    if(data.notice){
+      html += `<div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:10px;margin-bottom:10px;font-size:12px;color:var(--warn)">💡 ${data.notice}</div>`;
+    }
+    if(data.yiwu_count===0 && data.fallback_count>0){
+      html += `<div style="font-size:12px;color:var(--text-3);margin-bottom:8px">暂无义乌本地热点，已为你补充 ${data.fallback_count} 条房产相关热点作选题参考</div>`;
+    }
+  }else if(tabId==='all-hot'){
+    // 三栏合并展示
+    const toutiao = (data.toutiao||[]).map((x,i)=>({...x, source:'头条热榜', rank:i+1, hot:x.hot}));
+    const kr36 = (data.kr36||[]).map((x,i)=>({...x, source:'36氪', rank:i+1, desc:x.desc}));
+    const cls = (data.cls||[]).map((x,i)=>({...x, source:'财联社', rank:i+1, desc:x.desc}));
+    
+    html += `<div style="margin-bottom:14px"><div class="list-head"><h3 style="font-size:14px">🔥 头条热榜 (${toutiao.length})</h3></div>`;
+    html += renderFeedCards(toutiao, tabId);
+    html += `</div>`;
+    
+    html += `<div style="margin-bottom:14px"><div class="list-head"><h3 style="font-size:14px">💼 36氪科技 (${kr36.length})</h3></div>`;
+    html += renderFeedCards(kr36, tabId);
+    html += `</div>`;
+    
+    html += `<div><div class="list-head"><h3 style="font-size:14px">📈 财联社快讯 (${cls.length})</h3></div>`;
+    html += renderFeedCards(cls, tabId);
+    html += `</div>`;
+    
+    list.innerHTML = html;
+    return;
+  }
+  
+  if(items.length===0){
+    list.innerHTML = `<div class="empty"><div class="ico">📭</div><div class="ttl">暂无数据</div><div class="sub">该分类暂时没有抓到内容</div></div>`;
+    return;
+  }
+  
+  html += renderFeedCards(items, tabId);
+  list.innerHTML = html;
+}
+
+function renderFeedCards(items, tabId){
+  return items.map((x,i)=>{
+    const rank = x.rank || (i+1);
+    const rankClass = rank<=3 ? 'top'+rank : '';
+    const hotStr = x.hot ? `<span class="hot">🔥 ${(x.hot/10000).toFixed(1)}万</span>` : '';
+    const pubStr = x.pubDate ? `<span>${formatTime(x.pubDate)}</span>` : '';
+    const typeStr = x.type ? `<span>${x.type}</span>` : '';
+    return `<div class="feed-card" onclick="openFeedDetail('${tabId}',${i})">
+      <div class="f-thumb">${x.img?`<img src="${x.img}" onerror="this.style.display='none'">`:'📰'}</div>
+      <div class="f-body">
+        <div>
+          <div class="f-title"><span class="rank ${rankClass}">${rank}</span>${x.title}</div>
+          ${x.desc?`<div class="f-desc">${x.desc.slice(0,60)}</div>`:''}
+        </div>
+        <div class="f-meta">
+          <span class="src">${x.source||''}</span>
+          ${typeStr}
+          ${hotStr}
+          ${pubStr}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function formatTime(s){
+  if(!s) return '';
+  const d = new Date(s);
+  if(isNaN(d)) return '';
+  const now = Date.now();
+  const diff = now - d.getTime();
+  if(diff < 60000) return '刚刚';
+  if(diff < 3600000) return Math.floor(diff/60000)+'分钟前';
+  if(diff < 86400000) return Math.floor(diff/3600000)+'小时前';
+  return (d.getMonth()+1)+'/'+d.getDate();
+}
+
+function openFeedDetail(tabId, idx){
+  const data = State.feedCache[tabId];
+  if(!data) return;
+  let items = [];
+  if(tabId==='hot-videos') items = data.hot_list||[];
+  else if(tabId==='house-news' || tabId==='yiwu-houses') items = data.list||[];
+  else if(tabId==='all-hot') items = [...(data.toutiao||[]),...(data.kr36||[]),...(data.cls||[])];
+  
+  const x = items[idx];
+  if(!x) return;
+  
+  // 弹窗展示详情，含「跳转原网页」和「加入创作素材」按钮
+  document.getElementById('sheetHead').innerHTML = `
+    <button class="back" onclick="closeSheet()">‹</button>
+    <div class="s-title">资讯详情<small>${x.source||FEED_TABS.find(t=>t.id===tabId).name}</small></div>
+    <button class="icon-btn" onclick="window.open('${x.url||x.link||'#'}','_blank')" title="打开原文">↗</button>`;
+  
+  let body = '';
+  if(x.img || x.Image){
+    body += `<div class="detail-hero">${x.img?`<img src="${x.img}">`:''}</div>`;
+  }
+  body += `<div class="detail-name">${x.title||x.Title}</div>`;
+  if(x.hot || x.HotValue){
+    body += `<div class="detail-price">🔥 热度 ${(x.hot||x.HotValue).toLocaleString()}</div>`;
+  }
+  
+  body += `<div class="info-section"><div class="is-title">内容详情</div>`;
+  if(x.desc) body += `<div class="desc-text">${x.desc}</div>`;
+  else if(x.query) body += `<div class="desc-text">搜索关键词：${x.query}</div>`;
+  body += `</div>`;
+  
+  if(x.url || x.link){
+    body += `<div class="info-section"><div class="is-title">原文链接</div>
+      <div class="desc-text" style="word-break:break-all;color:var(--accent)">${x.url||x.link}</div></div>`;
+  }
+  
+  // 创作素材快捷入口
+  body += `<div class="creative-box"><div class="cb-title">✍ 创作灵感</div>
+    <div class="cb-block"><div class="cb-label">基于该热点创作</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="refresh-btn" onclick="copyToClipboard('${(x.title||x.Title||'').replace(/'/g,"\\'")}')">📋 复制标题</button>
+      <button class="refresh-btn" onclick="saveToInspiration('${tabId}',${idx})" style="background:var(--primary);color:#fff;border-color:var(--primary)">💾 存入灵感库</button>
+    </div></div></div>`;
+  
+  document.getElementById('sheetBody').innerHTML = body;
+  document.getElementById('sheetActions').style.display='none';
+  openSheet();
+}
+
+function copyToClipboard(text){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>toast('已复制','success'));
+  }else{
+    const ta=document.createElement('textarea');
+    ta.value=text;document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');ta.remove();
+    toast('已复制','success');
+  }
+}
+
+function saveToInspiration(tabId, idx){
+  const data = State.feedCache[tabId];
+  if(!data){toast('数据未加载','error');return}
+  let items = [];
+  if(tabId==='hot-videos') items = data.hot_list||[];
+  else items = data.list||[];
+  const x = items[idx];
+  if(!x){toast('条目不存在','error');return}
+  
+  // 存入 localStorage 灵感库
+  let inspirations = [];
+  try{inspirations = JSON.parse(localStorage.getItem('ywfc_inspirations')||'[]')}catch(e){}
+  inspirations.unshift({
+    id: 'ins_'+Date.now().toString(36),
+    title: x.title || x.Title,
+    desc: x.desc || '',
+    link: x.url || x.link || '',
+    source: x.source || FEED_TABS.find(t=>t.id===tabId).name,
+    img: x.img || '',
+    saved: Date.now()
+  });
+  localStorage.setItem('ywfc_inspirations', JSON.stringify(inspirations.slice(0,100)));
+  toast('已存入灵感库','success');
+}
+
+/* ========================================================
    工具面板（设置）
    ======================================================== */
 function openTools(){
@@ -1301,6 +2382,28 @@ renderNav();
 State.menuId=null;
 renderMain();
 
+// 注册 Service Worker（PWA 离线能力）
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js').then(reg=>{
+      console.log('[PWA] ServiceWorker 注册成功');
+    }).catch(err=>console.log('[PWA] ServiceWorker 注册失败:', err));
+  });
+}
+
+// 处理 URL 参数（PWA 快捷方式入口）
+function handleUrlParams(){
+  const params = new URLSearchParams(location.search);
+  const menu = params.get('menu');
+  const view = params.get('view');
+  if(menu && MENU_CONFIG.find(m=>m.id===menu)){
+    selectMenu(menu);
+  }else if(view==='feed'){
+    selectMenu('feed');
+  }
+}
+setTimeout(handleUrlParams, 100);
+
 // 关闭弹窗按返回键
 window.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
@@ -1308,6 +2411,32 @@ window.addEventListener('keydown',e=>{
     else if(document.getElementById('sidebar').classList.contains('show'))toggleNav(false);
   }
 });
+
+// 下拉刷新（手机端手势）
+let touchStartY = 0, pullDistance = 0;
+const pullThreshold = 80;
+document.addEventListener('touchstart', e=>{
+  if(window.scrollY===0 && State.menuId==='feed'){
+    touchStartY = e.touches[0].clientY;
+  }
+}, {passive:true});
+document.addEventListener('touchmove', e=>{
+  if(touchStartY && State.menuId==='feed'){
+    pullDistance = e.touches[0].clientY - touchStartY;
+    if(pullDistance > 0 && pullDistance < pullThreshold*1.5){
+      const hint = document.getElementById('pullHint');
+      // 可在此显示下拉提示
+    }
+  }
+}, {passive:true});
+document.addEventListener('touchend', e=>{
+  if(pullDistance > pullThreshold && State.menuId==='feed'){
+    refreshFeed();
+    toast('刷新中...','success');
+  }
+  touchStartY = 0;
+  pullDistance = 0;
+}, {passive:true});
 </script>
 </body>
 </html>
