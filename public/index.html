@@ -893,12 +893,18 @@ const State={
 };
 
 function selectMenu(menuId){
+  // 从菜单进入新页面，推入浏览器历史（使手机返回键可用）
+  const prevMenuId = State.menuId;
   State.menuId=menuId;
   State.subcatId=null;
   State.searchKey='';
   renderNav();
   renderMain();
   toggleNav(false);
+  // pushState 让浏览器返回键可以回退
+  if(prevMenuId !== menuId){
+    history.pushState({type:'menu',menuId:menuId,prevMenuId:prevMenuId}, '', '#menu='+menuId);
+  }
 }
 
 function selectSubcat(subcatId){
@@ -2357,11 +2363,17 @@ function openSheet(){
   document.getElementById('sheetScrim').classList.add('show');
   document.getElementById('sheet').classList.add('show');
   document.body.style.overflow='hidden';
+  // 打开底部弹窗时推入历史，返回键可关闭
+  if(!window._sheetHistoryPushed){
+    history.pushState({type:'sheet-open'}, '', '#sheet');
+    window._sheetHistoryPushed=true;
+  }
 }
 function closeSheet(){
   document.getElementById('sheetScrim').classList.remove('show');
   document.getElementById('sheet').classList.remove('show');
   document.body.style.overflow='';
+  window._sheetHistoryPushed=false;
   // 清理临时图片
   window._tmp_imgs={};
   window._rm_imgs={};
@@ -2369,8 +2381,17 @@ function closeSheet(){
 function toggleNav(show){
   const sb=document.getElementById('sidebar');
   const sc=document.getElementById('scrim');
-  if(show){sb.classList.add('show');sc.classList.add('show')}
-  else{sb.classList.remove('show');sc.classList.remove('show')}
+  if(show){
+    sb.classList.add('show');sc.classList.add('show');
+    // 打开侧边栏时推入历史，这样返回键可以关闭它
+    if(!sb._historyPushed){
+      history.pushState({type:'nav-open'}, '', '#nav');
+      sb._historyPushed=true;
+    }
+  }else{
+    sb.classList.remove('show');sc.classList.remove('show');
+    sb._historyPushed=false;
+  }
 }
 
 /* ========================================================
@@ -2404,13 +2425,46 @@ function handleUrlParams(){
 }
 setTimeout(handleUrlParams, 100);
 
-// 关闭弹窗按返回键
-window.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){
-    if(document.getElementById('sheet').classList.contains('show'))closeSheet();
-    else if(document.getElementById('sidebar').classList.contains('show'))toggleNav(false);
+// ========== 浏览器返回键处理（手机端滑动手势 & 硬件返回键） ==========
+// 用 pushState + popstate 实现真正的返回键响应
+window.addEventListener('popstate', function(e){
+  const sheet = document.getElementById('sheet');
+  const sidebar = document.getElementById('sidebar');
+  
+  // 优先级1: 如果有弹窗打开 → 关闭弹窗
+  if(sheet && sheet.classList.contains('show')){
+    closeSheet();
+    // 阻止浏览器真正后退（我们已经处理了）
+    history.pushState({type:'sheet-open'}, '', '#sheet');
+    window._sheetHistoryPushed=true;
+    return;
   }
+  
+  // 优先级2: 如果侧边栏打开 → 关闭侧边栏
+  if(sidebar && sidebar.classList.contains('show')){
+    toggleNav(false);
+    return;
+  }
+  
+  // 优先级3: 如果不在首页 → 回到首页
+  if(State.menuId !== null){
+    State.menuId=null;
+    State.subcatId=null;
+    State.searchKey='';
+    renderNav();
+    renderMain();
+    // 回到首页后清空历史（替换当前历史条目）
+    history.replaceState({type:'home'}, '', location.pathname);
+    return;
+  }
+  
+  // 已经是首页 → 不做拦截，让浏览器自然退出
 });
+
+// 首次加载时，替换当前历史条目为首页状态（避免刷新后返回键异常）
+if(location.hash === ''){
+  history.replaceState({type:'home'}, '', location.pathname);
+}
 
 // 下拉刷新（手机端手势）
 let touchStartY = 0, pullDistance = 0;
