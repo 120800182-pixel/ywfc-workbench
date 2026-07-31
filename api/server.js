@@ -7,6 +7,7 @@ const express = require('express');
 const cors = require('cors');
 const http = require('http');
 const https = require('https');
+const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -38,7 +39,6 @@ function fetch(url, options = {}){
       timeout: FETCH_TIMEOUT
     }, res=>{
       let data = '';
-      // 自动处理 gzip 不支持，直接读取
       res.on('data', chunk => data += chunk);
       res.on('end', ()=>{
         resolve({status: res.statusCode, headers: res.headers, body: data});
@@ -63,7 +63,7 @@ function stripHtml(s){
   return unescape(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 }
 
-// 解析 XML RSS（简易版，避免外部依赖）
+// 解析 XML RSS（简易版）
 function parseRSS(xml){
   const items = [];
   const itemRegex = /<item>([\s\S]*?)<\/item>/g;
@@ -79,7 +79,6 @@ function parseRSS(xml){
     const desc = stripHtml(get('description')).slice(0,200);
     const pubDate = get('pubDate');
     const author = stripHtml(get('author') || get('dc:creator'));
-    // 提取图片
     let img = '';
     const enc = /<enclosure[^>]+url=["']([^"']+)["']/.exec(block);
     if(enc) img = enc[1];
@@ -96,7 +95,7 @@ function parseRSS(xml){
   return items;
 }
 
-// ===== 数据源 1：今日头条热榜（含视频）=====
+// ===== 数据源 1：今日头条热榜 =====
 async function fetchToutiaoHot(){
   const r = await fetch('https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc');
   if(r.status !== 200) throw new Error('toutiao status '+r.status);
@@ -111,7 +110,7 @@ async function fetchToutiaoHot(){
   }));
 }
 
-// ===== 数据源 2：36氪 RSS（科技/财经/房产新闻）=====
+// ===== 数据源 2：36氪 RSS =====
 async function fetch36kr(){
   const r = await fetch('https://36kr.com/feed');
   if(r.status !== 200) throw new Error('36kr status '+r.status);
@@ -125,7 +124,7 @@ async function fetch36kr(){
   }));
 }
 
-// ===== 数据源 3：RSSHub 财新网（房产/财经深度）=====
+// ===== 数据源 3：RSSHub 财新网 =====
 async function fetchCaixin(){
   const r = await fetch('https://rsshub.rssforever.com/caixin/latest');
   if(r.status !== 200) throw new Error('caixin status '+r.status);
@@ -139,7 +138,7 @@ async function fetchCaixin(){
   }));
 }
 
-// ===== 数据源 4：RSSHub 财联社电报（实时财经快讯）=====
+// ===== 数据源 4：RSSHub 财联社电报 =====
 async function fetchCLS(){
   const r = await fetch('https://rsshub.rssforever.com/cls/telegraph');
   if(r.status !== 200) throw new Error('cls status '+r.status);
@@ -153,21 +152,12 @@ async function fetchCLS(){
   }));
 }
 
-// ===== 过滤房产相关 =====
-const HOUSE_KEYWORDS = ['房产','房子','楼房','楼盘','别墅','公寓','出租','买卖','房价','房价','地产','房地产','住建','城建','楼盘','住宅','商品房','商铺','厂房','写字楼','装修','物业','刚需','改善','棚改','拆迁','安置房','土地出让','土拍','成交','挂牌','库存','去化','按揭','房贷','利率','首付','限购','限贷','调控','楼面价','公摊','学区房','二手房','新房','租房','租金','义乌','浙中','金义'];
+// 过滤房产相关
+const HOUSE_KEYWORDS = ['房产','房子','楼房','楼盘','别墅','公寓','出租','买卖','房价','地产','房地产','住建','城建','楼盘','住宅','商品房','商铺','厂房','写字楼','装修','物业','刚需','改善','棚改','拆迁','安置房','土地出让','土拍','成交','挂牌','库存','去化','按揭','房贷','利率','首付','限购','学区房','二手房','新房','租房','租金','义乌','浙中','金义'];
 function filterHouse(items){
   return items.filter(it => {
     const t = (it.title + it.desc).toLowerCase();
     return HOUSE_KEYWORDS.some(k => t.includes(k.toLowerCase()));
-  });
-}
-
-// ===== 过滤视频相关（爆款视频榜）=====
-function filterVideo(items){
-  // 头条热榜中带"视频""播放""秒拍""V"等标签或长标题的视为视频
-  return items.filter(it => {
-    if(it.label && /视频|直播|秒拍|Vlog|vlog/.test(it.label)) return true;
-    return false;
   });
 }
 
@@ -180,14 +170,13 @@ app.get('/api/health', (req, res)=>{
   res.json({ok:true, ts:Date.now(), cache_size:cache.size, uptime:process.uptime()});
 });
 
-// 1. 爆款视频榜（头条热榜 + 视频筛选 + 全部热门）
+// 1. 爆款视频榜
 app.get('/api/hot-videos', async (req, res)=>{
   try{
     const cacheKey = 'hot-videos';
     let data = getCache(cacheKey);
     if(!data){
       const all = await fetchToutiaoHot();
-      // 全部热榜都可作为选题参考，标记是否为视频类
       data = {
         total: all.length,
         video_list: all.filter(x => x.label && /视频|直播|Vlog|vlog/.test(x.label)),
@@ -203,7 +192,7 @@ app.get('/api/hot-videos', async (req, res)=>{
   }
 });
 
-// 2. 房产热点新闻（36氪 + 财新 + 财联社，过滤房产关键词）
+// 2. 房产热点新闻
 app.get('/api/house-news', async (req, res)=>{
   try{
     const cacheKey = 'house-news';
@@ -214,13 +203,11 @@ app.get('/api/house-news', async (req, res)=>{
       if(kr.status==='fulfilled') all.push(...kr.value);
       if(cx.status==='fulfilled') all.push(...cx.value);
       if(cls.status==='fulfilled') all.push(...cls.value);
-      // 房产关键词过滤 + 去重
       const seen = new Set();
       let filtered = filterHouse(all).filter(x=>{
         if(seen.has(x.title)) return false;
         seen.add(x.title); return true;
       });
-      // 如果过滤后太少，补充全部
       if(filtered.length < 8) filtered = all.filter(x=>!seen.has(x.title)).slice(0,15).concat(filtered);
       data = {
         total: filtered.length,
@@ -237,7 +224,7 @@ app.get('/api/house-news', async (req, res)=>{
   }
 });
 
-// 3. 义乌房源数据（头条搜索「义乌房产」相关热榜 + 房产新闻中义乌相关）
+// 3. 义乌房源数据
 app.get('/api/yiwu-houses', async (req, res)=>{
   try{
     const cacheKey = 'yiwu-houses';
@@ -248,39 +235,23 @@ app.get('/api/yiwu-houses', async (req, res)=>{
       const yiwuRegex = /义乌|浙中|金义|金华|东阳|永康|浦江|磐安|武义/;
       if(hot.status==='fulfilled'){
         yiwuItems.push(...hot.value.filter(x => yiwuRegex.test(x.title)).map(x=>({
-          title: x.title,
-          desc: '热度: '+x.hot,
-          link: x.url,
-          img: x.img,
-          source: '头条热榜',
-          hot: x.hot,
-          type: '热点'
+          title: x.title, desc: '热度: '+x.hot, link: x.url, img: x.img,
+          source: '头条热榜', hot: x.hot, type: '热点'
         })));
       }
       if(kr.status==='fulfilled'){
         yiwuItems.push(...kr.value.filter(x => yiwuRegex.test(x.title+x.desc)).map(x=>({
-          title: x.title,
-          desc: x.desc,
-          link: x.link,
-          img: x.img,
-          source: '36氪',
-          pubDate: x.pubDate,
-          type: '资讯'
+          title: x.title, desc: x.desc, link: x.link, img: x.img,
+          source: '36氪', pubDate: x.pubDate, type: '资讯'
         })));
       }
-      // 如果义乌相关太少，补充浙江省/房产类热点作为选题参考
       let fallback = [];
       if(yiwuItems.length < 5){
         const houseRegex = /房产|楼房|楼盘|别墅|公寓|出租|房价|地产|房地产|住建|住宅|商品房|商铺|厂房|写字楼|装修|物业|刚需|改善|棚改|拆迁|安置房|土拍|按揭|房贷|利率|首付|限购|学区房|二手房|新房|租房|租金/;
         if(hot.status==='fulfilled'){
           fallback.push(...hot.value.filter(x => houseRegex.test(x.title)).slice(0,8).map(x=>({
-            title: x.title,
-            desc: '热度: '+x.hot+'（房产相关热点，可作义乌选题参考）',
-            link: x.url,
-            img: x.img,
-            source: '头条热榜',
-            hot: x.hot,
-            type: '房产热点'
+            title: x.title, desc: '热度: '+x.hot+'（房产相关热点，可作义乌选题参考）',
+            link: x.url, img: x.img, source: '头条热榜', hot: x.hot, type: '房产热点'
           })));
         }
       }
@@ -301,7 +272,7 @@ app.get('/api/yiwu-houses', async (req, res)=>{
   }
 });
 
-// 4. 全网热榜聚合（头条热榜 + 36氪 + 财联社）
+// 4. 全网热榜聚合
 app.get('/api/all-hot', async (req, res)=>{
   try{
     const cacheKey = 'all-hot';
@@ -331,13 +302,23 @@ app.get('/api/all-hot', async (req, res)=>{
   }
 });
 
-// 静态文件托管（前端 PWA）
-const path = require('path');
+// 静态文件托管 - 优先从 api/public 目录，如果不存在则从根目录 public
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const ROOT_PUBLIC_DIR = path.join(__dirname, '..', 'public');
+
 app.use(express.static(PUBLIC_DIR, {maxAge: '1h'}));
+app.use(express.static(ROOT_PUBLIC_DIR, {maxAge: '1h'}));
 
 app.get('*', (req, res)=>{
-  res.sendFile('index.html', {root: PUBLIC_DIR});
+  const indexPath = path.join(PUBLIC_DIR, 'index.html');
+  const rootIndexPath = path.join(ROOT_PUBLIC_DIR, 'index.html');
+  if(require('fs').existsSync(indexPath)){
+    res.sendFile(indexPath);
+  } else if(require('fs').existsSync(rootIndexPath)){
+    res.sendFile(rootIndexPath);
+  } else {
+    res.status(404).json({code:-1, msg:'前端文件未找到。请确认 public/index.html 已上传。'});
+  }
 });
 
 app.listen(PORT, ()=>{
